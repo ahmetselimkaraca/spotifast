@@ -12,6 +12,10 @@ pub enum MenuCommand {
     CycleRepeat,
     VolumeUp,
     VolumeDown,
+    /// Cmd and this arrow, pressed while an item answers to them. The menu
+    /// bar takes the keys before the window can say whether a text field
+    /// wants them, so the app decides what they do.
+    CommandArrow(egui::Key),
     ToggleMute,
     Home,
     Search,
@@ -78,7 +82,7 @@ mod mac_impl {
     use objc2::rc::Retained;
     use objc2::runtime::{AnyClass, AnyObject, MethodImplementation, Sel};
     use objc2::{MainThreadOnly, define_class, sel};
-    use objc2_app_kit::{NSApplication, NSEventModifierFlags, NSMenu, NSMenuItem};
+    use objc2_app_kit::{NSApplication, NSEventModifierFlags, NSEventType, NSMenu, NSMenuItem};
     use objc2_foundation::{MainThreadMarker, NSObject, NSString, ns_string};
     use std::cell::OnceCell;
     use std::sync::Mutex;
@@ -112,6 +116,25 @@ mod mac_impl {
         {
             wake();
         }
+    }
+
+    /// Queues `command` when its item was picked in the menu, or the arrow
+    /// when the item's keys were pressed. AppKit sends the action either
+    /// way; only the event it is handling tells which it was.
+    fn push_command_or_arrow(command: MenuCommand, arrow: egui::Key) {
+        let pressed = MainThreadMarker::new()
+            .and_then(|mtm| NSApplication::sharedApplication(mtm).currentEvent())
+            .is_some_and(|event| {
+                event.r#type() == NSEventType::KeyDown
+                    && event
+                        .modifierFlags()
+                        .contains(NSEventModifierFlags::Command)
+            });
+        push_command(if pressed {
+            MenuCommand::CommandArrow(arrow)
+        } else {
+            command
+        });
     }
 
     pub(crate) fn push_dock_command(cmd: MenuCommand) {
@@ -165,12 +188,12 @@ mod mac_impl {
 
             #[unsafe(method(nextTrack:))]
             fn next_track(&self, _sender: &NSObject) {
-                push_command(MenuCommand::Next);
+                push_command_or_arrow(MenuCommand::Next, egui::Key::ArrowRight);
             }
 
             #[unsafe(method(previousTrack:))]
             fn previous_track(&self, _sender: &NSObject) {
-                push_command(MenuCommand::Previous);
+                push_command_or_arrow(MenuCommand::Previous, egui::Key::ArrowLeft);
             }
 
             #[unsafe(method(seekForward:))]
@@ -195,12 +218,12 @@ mod mac_impl {
 
             #[unsafe(method(volumeUp:))]
             fn volume_up(&self, _sender: &NSObject) {
-                push_command(MenuCommand::VolumeUp);
+                push_command_or_arrow(MenuCommand::VolumeUp, egui::Key::ArrowUp);
             }
 
             #[unsafe(method(volumeDown:))]
             fn volume_down(&self, _sender: &NSObject) {
-                push_command(MenuCommand::VolumeDown);
+                push_command_or_arrow(MenuCommand::VolumeDown, egui::Key::ArrowDown);
             }
 
             #[unsafe(method(toggleMute:))]

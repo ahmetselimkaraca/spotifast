@@ -6788,6 +6788,29 @@ impl App {
                 MenuCommand::CycleRepeat => (Action::CycleRepeat, false),
                 MenuCommand::VolumeUp => (Action::VolumeBy(5), false),
                 MenuCommand::VolumeDown => (Action::VolumeBy(-5), false),
+                // The text field gets the key back, as it would on a
+                // platform without a menu bar (`ui::keys`).
+                MenuCommand::CommandArrow(key)
+                    if !self.window_hidden && ctx.text_edit_focused() =>
+                {
+                    ctx.input_mut(|input| {
+                        input.events.push(egui::Event::Key {
+                            key,
+                            physical_key: None,
+                            pressed: true,
+                            repeat: false,
+                            modifiers: egui::Modifiers::MAC_CMD | egui::Modifiers::COMMAND,
+                        });
+                    });
+                    continue;
+                }
+                MenuCommand::CommandArrow(key) => match key {
+                    egui::Key::ArrowLeft => (Action::Previous, false),
+                    egui::Key::ArrowRight => (Action::Next, false),
+                    egui::Key::ArrowUp => (Action::VolumeBy(5), false),
+                    egui::Key::ArrowDown => (Action::VolumeBy(-5), false),
+                    _ => continue,
+                },
                 MenuCommand::ToggleMute => (Action::ToggleMute, false),
                 MenuCommand::CheckForUpdates => (Action::CheckForUpdates, false),
                 MenuCommand::OpenRepo => (
@@ -34183,6 +34206,67 @@ mod tests {
         assert!(app.menu_picks.is_empty(), "the tick read it");
         assert_eq!(answer, Headless::Show);
         assert!(matches!(app.page(), Page::Settings));
+    }
+
+    /// The menu bar gets Cmd and an arrow before the window does. While a
+    /// text field has the keyboard they move its caret, as `ui::keys` leaves
+    /// them to; otherwise, and picked from the menu, they control playback.
+    #[test]
+    fn a_text_field_keeps_the_arrows_the_menu_bar_also_answers_to() {
+        use crate::mac_menu::MenuCommand;
+        let mut app = headless_app();
+        let ctx = egui::Context::default();
+        ctx.set_os(egui::os::OperatingSystem::Mac);
+        let field = egui::Id::unique("menu-arrows-field");
+        let mut text = String::from("find this song");
+        let end = text.chars().count();
+        // The menu bar is read first, then the page is drawn.
+        let frame = |app: &mut App, text: &mut String, picks: Vec<MenuCommand>| {
+            app.actions.clear();
+            app.menu_picks = picks;
+            let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+                app.handle_app_menu(ui.ctx());
+                ui.add(egui::TextEdit::singleline(text).id(field));
+            });
+            output.textures_delta.clear();
+        };
+        let caret = || {
+            egui::text_edit::TextEditState::load(&ctx, field)
+                .and_then(|state| state.cursor.char_range())
+                .map(|range| range.primary.index.0)
+        };
+        let left = MenuCommand::CommandArrow(egui::Key::ArrowLeft);
+        frame(&mut app, &mut text, vec![]);
+        ctx.memory_mut(|memory| memory.request_focus(field));
+        frame(&mut app, &mut text, vec![]);
+        let mut state = egui::text_edit::TextEditState::load(&ctx, field).expect("the field");
+        state
+            .cursor
+            .set_char_range(Some(egui::text::CCursorRange::one(
+                egui::text::CCursor::new(end),
+            )));
+        state.store(&ctx, field);
+        frame(&mut app, &mut text, vec![left]);
+        assert!(app.actions.is_empty(), "the song was skipped");
+        assert_eq!(caret(), Some(0), "the caret goes to the start of the line");
+
+        frame(&mut app, &mut text, vec![MenuCommand::Next]);
+        assert!(
+            matches!(app.actions.as_slice(), [Action::Next]),
+            "picked from the menu"
+        );
+
+        ctx.memory_mut(|memory| memory.surrender_focus(field));
+        frame(&mut app, &mut text, vec![]);
+        for (key, wanted) in [
+            (egui::Key::ArrowLeft, "Previous"),
+            (egui::Key::ArrowRight, "Next"),
+            (egui::Key::ArrowUp, "VolumeBy(5)"),
+            (egui::Key::ArrowDown, "VolumeBy(-5)"),
+        ] {
+            frame(&mut app, &mut text, vec![MenuCommand::CommandArrow(key)]);
+            assert_eq!(format!("{:?}", app.actions), format!("[{wanted}]"));
+        }
     }
 
     /// Quit wins over everything, a switch between the main window and the
