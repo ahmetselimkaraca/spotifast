@@ -189,6 +189,42 @@ pub fn detect_incremental_changes(
     }
 }
 
+/// A press on the seek bar, from the moment it lands until it is let go. The
+/// handle follows it, and only letting go seeks, as on the player bar: on
+/// another device every seek is a request to Spotify.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Scrub(Option<u32>);
+
+impl Scrub {
+    /// The bar is pressed at `position_ms`.
+    pub fn press(&mut self, position_ms: u32) {
+        self.0 = Some(position_ms);
+    }
+
+    /// The press moves to `position_ms`. One that began elsewhere, or was
+    /// cancelled, is not the bar's.
+    pub fn drag(&mut self, position_ms: u32) {
+        if let Some(held) = &mut self.0 {
+            *held = position_ms;
+        }
+    }
+
+    /// The press is let go: the position to seek to, if the bar still held it.
+    pub fn release(&mut self) -> Option<u32> {
+        self.0.take()
+    }
+
+    /// The song changed or the widget went away under the press.
+    pub fn cancel(&mut self) {
+        self.0 = None;
+    }
+
+    /// Where the handle is held, while it is.
+    pub fn held(&self) -> Option<u32> {
+        self.0
+    }
+}
+
 /// Pure helper to determine whether toggling saved status is allowed for a media item.
 pub fn can_toggle_saved(is_episode: bool) -> bool {
     !is_episode
@@ -320,6 +356,34 @@ mod tests {
 
         let empty = drain_commands();
         assert!(empty.is_empty());
+    }
+
+    /// Letting the seek bar go is what seeks, once: on another device every
+    /// seek is a request to Spotify.
+    #[test]
+    fn dragging_the_seek_bar_seeks_once_when_it_is_let_go() {
+        let mut scrub = Scrub::default();
+        scrub.press(10_000);
+        assert_eq!(scrub.held(), Some(10_000), "the handle follows at once");
+        for position in [20_000, 30_000, 42_000] {
+            scrub.drag(position);
+            assert_eq!(scrub.held(), Some(position));
+        }
+        assert_eq!(scrub.release(), Some(42_000));
+        assert_eq!(scrub.release(), None, "only once");
+    }
+
+    /// A drag that began elsewhere on the card is not the bar's, and one the
+    /// next song cut short must not seek in that song.
+    #[test]
+    fn only_a_press_on_the_seek_bar_that_still_holds_seeks() {
+        let mut scrub = Scrub::default();
+        scrub.drag(20_000);
+        assert_eq!(scrub.release(), None);
+        scrub.press(10_000);
+        scrub.cancel();
+        scrub.drag(20_000);
+        assert_eq!(scrub.release(), None);
     }
 
     #[test]

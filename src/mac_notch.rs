@@ -15,7 +15,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{MainThreadMarker, NSData, NSObject, NSPoint, NSRect, NSSize, NSString};
 
-use super::notch::{NotchCommand, NotchTrackInfo, can_toggle_saved, push_command};
+use super::notch::{NotchCommand, NotchTrackInfo, Scrub, can_toggle_saved, push_command};
 
 static CONTROLLER: Mutex<Option<NotchController>> = Mutex::new(None);
 /// Generation counter incremented each time an artwork load starts.
@@ -550,6 +550,11 @@ define_class!(
             handle_canvas_mouse_dragged(self, event);
         }
 
+        #[unsafe(method(mouseUp:))]
+        fn mouse_up(&self, _event: &NSEvent) {
+            handle_canvas_mouse_up();
+        }
+
         #[unsafe(method(drawRect:))]
         fn draw_rect(&self, dirty_rect: NSRect) {
             handle_draw_canvas(self, dirty_rect);
@@ -622,6 +627,8 @@ struct NotchController {
     /// Cleared once the animation finishes.
     track_flash_until: Option<Instant>,
     pending_seek: Option<(u32, Instant)>,
+    /// The seek bar's handle, while it is held.
+    scrub: Scrub,
 }
 
 unsafe impl Send for NotchController {}
@@ -1129,6 +1136,7 @@ pub fn init() {
         collapsing_until: None,
         track_flash_until: None,
         pending_seek: None,
+        scrub: Scrub::default(),
     };
 
     if let Ok(mut lock) = CONTROLLER.lock() {
@@ -1220,6 +1228,7 @@ fn reset_hidden_locked(ctrl: &mut NotchController) {
     ctrl.expanded = false;
     complete_collapse_locked(ctrl);
     reset_track_fade(ctrl);
+    ctrl.scrub.cancel();
 }
 
 fn complete_collapse_locked(ctrl: &mut NotchController) {
@@ -1303,7 +1312,9 @@ fn handle_canvas_mouse_down(view: &SpotifastCanvasView, event: &NSEvent) {
                 }
                 let seek_pos = (ratio * track.duration_ms as f64) as u32;
                 track.position_ms = seek_pos;
-                ctrl.pending_seek = Some((seek_pos, Instant::now()));
+                ctrl.scrub.press(seek_pos);
+                // An earlier seek no longer says where the handle is.
+                ctrl.pending_seek = None;
                 update_time_labels(
                     &ctrl.canvas_view,
                     &ctrl.elapsed_field,
@@ -1312,7 +1323,6 @@ fn handle_canvas_mouse_down(view: &SpotifastCanvasView, event: &NSEvent) {
                     track.duration_ms,
                 );
                 ctrl.canvas_view.setNeedsDisplay(true);
-                push_command(NotchCommand::Seek(seek_pos));
                 return;
             }
         }
@@ -1335,7 +1345,9 @@ fn handle_canvas_mouse_dragged(view: &SpotifastCanvasView, event: &NSEvent) {
         let end_x = (card_w - 58.0).max(start_x + 20.0);
         let track_w = (end_x - start_x).max(1.0);
 
-        if local.y >= 68.0 && local.y <= 96.0 {
+        // A held handle follows the cursor along the bar, however far above
+        // or below it the cursor strays.
+        if ctrl.scrub.held().is_some() {
             let ratio = ((local.x - start_x) / track_w).clamp(0.0, 1.0);
             if let Some(track) = ctrl.track.as_mut() {
                 if track.duration_ms == 0 {
@@ -1343,7 +1355,7 @@ fn handle_canvas_mouse_dragged(view: &SpotifastCanvasView, event: &NSEvent) {
                 }
                 let seek_pos = (ratio * track.duration_ms as f64) as u32;
                 track.position_ms = seek_pos;
-                ctrl.pending_seek = Some((seek_pos, Instant::now()));
+                ctrl.scrub.drag(seek_pos);
                 update_time_labels(
                     &ctrl.canvas_view,
                     &ctrl.elapsed_field,
@@ -1352,9 +1364,21 @@ fn handle_canvas_mouse_dragged(view: &SpotifastCanvasView, event: &NSEvent) {
                     track.duration_ms,
                 );
                 ctrl.canvas_view.setNeedsDisplay(true);
-                push_command(NotchCommand::Seek(seek_pos));
             }
         }
+    }
+}
+
+fn handle_canvas_mouse_up() {
+    let Ok(mut lock) = CONTROLLER.lock() else {
+        return;
+    };
+    let Some(ctrl) = lock.as_mut() else {
+        return;
+    };
+    if let Some(position_ms) = ctrl.scrub.release() {
+        ctrl.pending_seek = Some((position_ms, Instant::now()));
+        push_command(NotchCommand::Seek(position_ms));
     }
 }
 
@@ -1599,6 +1623,7 @@ pub fn sync_state(enabled: bool, is_background: bool, track: Option<&NotchTrackI
     let track_changed = crate::notch::is_track_metadata_different(ctrl.track.as_ref(), track);
     if track_changed {
         ctrl.pending_seek = None;
+        ctrl.scrub.cancel();
         // Premium Dynamic Island-style content transition:
         // Phase 1: fade old content out (120 ms crisp)
         // Phase 2: swap values while hidden, start art cross-dissolve
@@ -1686,7 +1711,9 @@ pub fn sync_state(enabled: bool, is_background: bool, track: Option<&NotchTrackI
     } else if let (Some(cached), Some(latest)) = (ctrl.track.as_mut(), track) {
         let changes = crate::notch::detect_incremental_changes(cached, latest);
         let mut updated = latest.clone();
-        if let Some((seek_pos, at)) = ctrl.pending_seek {
+        if let Some(held) = ctrl.scrub.held() {
+            updated.position_ms = held;
+        } else if let Some((seek_pos, at)) = ctrl.pending_seek {
             if at.elapsed() <= std::time::Duration::from_millis(2000)
                 && (latest.position_ms as i64 - seek_pos as i64).abs() >= 1200
             {
@@ -1727,7 +1754,9 @@ pub fn sync_state(enabled: bool, is_background: bool, track: Option<&NotchTrackI
         }
 
         if changes.progress_changed || changes.duration_changed {
-            let pos = if let Some((seek_pos, at)) = ctrl.pending_seek {
+            let pos = if let Some(held) = ctrl.scrub.held() {
+                held
+            } else if let Some((seek_pos, at)) = ctrl.pending_seek {
                 if at.elapsed() > std::time::Duration::from_millis(2000)
                     || (latest.position_ms as i64 - seek_pos as i64).abs() < 1200
                 {
