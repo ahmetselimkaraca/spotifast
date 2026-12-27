@@ -181,12 +181,13 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                     ui.add_space(12.0);
                     // `theme::text` truncates, which in a grid makes each cell
                     // claim almost no width and turns "Ctrl+Shift+A" into
-                    // "Ctrl…". A shortcut is unusable when abbreviated, so
-                    // these cells are sized to their content.
-                    let cell = |ui: &mut egui::Ui, text: &str, font: egui::FontId, color| {
+                    // "Ctrl…". A shortcut is unusable when abbreviated, so its
+                    // cell is sized to its content. What it does wraps in the
+                    // width that leaves: translations outgrow the dialog.
+                    let cell = |ui: &mut egui::Ui, text: &str, font: egui::FontId, color, wrap| {
                         ui.add(
                             egui::Label::new(egui::RichText::new(text).font(font).color(color))
-                                .extend()
+                                .wrap_mode(wrap)
                                 .selectable(false),
                         );
                     };
@@ -207,12 +208,19 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                                 .spacing([24.0, 8.0])
                                 .show(ui, |ui| {
                                     for (keys, description) in super::keys::shortcuts(locale) {
-                                        cell(ui, &keys, theme::semibold(13.0), palette.text);
+                                        cell(
+                                            ui,
+                                            &keys,
+                                            theme::semibold(13.0),
+                                            palette.text,
+                                            egui::TextWrapMode::Extend,
+                                        );
                                         cell(
                                             ui,
                                             &description,
                                             theme::regular(13.5),
                                             palette.secondary,
+                                            egui::TextWrapMode::Wrap,
                                         );
                                         ui.end_row();
                                     }

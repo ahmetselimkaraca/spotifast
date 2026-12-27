@@ -9440,6 +9440,37 @@ mod tests {
         app.backend.shutdown();
     }
 
+    /// What a shortcut does stays inside the dialog, however long the
+    /// translation.
+    #[test]
+    fn the_shortcuts_stay_inside_their_dialog_in_every_language() {
+        use clap::ValueEnum;
+        for &locale in crate::i18n::Locale::value_variants() {
+            let (ctx, mut app) = accessible_app("shortcuts-languages");
+            app.locale = locale;
+            app.dialog = Some(Dialog::Shortcuts);
+            view_frame(&ctx, &mut app, vec![], App::frame_ui);
+            let text = view_frame(&ctx, &mut app, vec![], App::frame_ui);
+            let dialog = app.dialog_rect.expect("the dialog drew itself");
+            for source in [
+                "Like or unlike the playing song",
+                "Song list: extend or shrink the selection",
+                "Song list: copy the selected songs' links",
+            ] {
+                let description = crate::i18n::gettext(locale, source);
+                let (_, rect) = text
+                    .iter()
+                    .find(|(label, _)| *label == description)
+                    .unwrap_or_else(|| panic!("{locale:?}: {description:?} is not drawn"));
+                assert!(
+                    rect.left() >= dialog.left() && rect.right() <= dialog.right(),
+                    "{locale:?}: {description:?} at {rect:?} leaves the dialog at {dialog:?}"
+                );
+            }
+            app.backend.shutdown();
+        }
+    }
+
     /// Playlist forms stay sized to their content even on a tall window.
     #[test]
     fn playlist_dialogs_stay_compact_on_tall_windows() {
