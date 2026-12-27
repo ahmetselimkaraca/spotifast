@@ -2238,6 +2238,18 @@ fn table_contents(app: &mut App, ui: &mut egui::Ui, table: Table<'_>) {
     {
         // Filtering a partially loaded list: keep fetching so matches appear.
         app.actions.push(Action::LoadMore(table.page));
+    } else if entry.visible.is_empty()
+        && !needle.is_empty()
+        && !table.loading
+        && table.error.is_none()
+    {
+        widgets::empty_state(
+            ui,
+            &palette,
+            Icon::Search,
+            &gettext(locale, "No results for “{query}”").replace("{query}", table.filter.trim()),
+            &gettext(locale, "Check the spelling, or try fewer words."),
+        );
     } else if finite.is_none() {
         widgets::load_more_when_near_end(
             ui,
@@ -7458,6 +7470,24 @@ mod tests {
         );
         assert!(node_bounds(&tree, "A Night at the Opera").is_none());
         assert!(node_bounds(&tree, "TITLE").is_some());
+    }
+
+    /// A filter that matches no song says so, rather than leaving the page
+    /// blank under the filter field.
+    #[test]
+    fn a_filter_without_matches_says_so() {
+        let says = |tree: &egui::accesskit::TreeUpdate, text: &str| {
+            tree.nodes
+                .iter()
+                .any(|(_, node)| node.label() == Some(text) || node.value() == Some(text))
+        };
+        let mut table = KeyboardTable::new();
+        let message = "No results for “zzzz”";
+        assert!(!says(&table.frame(vec![]), message));
+        table.filter = "zzzz".into();
+        assert!(says(&table.frame(vec![]), message));
+        table.filter = "Queen".into();
+        assert!(!says(&table.frame(vec![]), message));
     }
 
     /// Dragging a column's heading sideways moves the column, cells and
