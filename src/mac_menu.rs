@@ -24,6 +24,7 @@ pub enum MenuCommand {
     Back,
     Forward,
     OpenRepo,
+    CloseWindow,
     Cut,
     Copy,
     Paste,
@@ -253,6 +254,14 @@ mod mac_impl {
                 push_command(MenuCommand::OpenRepo);
             }
 
+            // Not `performClose:`, which presses the title bar's close
+            // button: the mini player has no title bar, so it only beeped,
+            // and the item's Cmd+W never reached the window either.
+            #[unsafe(method(closeWindow:))]
+            fn close_window(&self, _sender: &NSObject) {
+                push_command(MenuCommand::CloseWindow);
+            }
+
             // The Edit items answer to this handler rather than to the
             // responder chain: winit's view implements none of the standard
             // editing selectors, so a menu item aimed there does nothing,
@@ -462,10 +471,10 @@ mod mac_impl {
         file_menu.addItem(&create_item(
             mtm,
             ns_string!("Close Window"),
-            Some(sel!(performClose:)),
+            Some(sel!(closeWindow:)),
             ns_string!("w"),
             None,
-            None,
+            Some(target),
         ));
         menubar.addItem(&file_item);
 

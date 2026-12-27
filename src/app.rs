@@ -6794,6 +6794,9 @@ impl App {
                     Action::OpenUrl("https://github.com/crmne/spotifast".into()),
                     false,
                 ),
+                // In the tray there is no window to close.
+                MenuCommand::CloseWindow if self.window_hidden => continue,
+                MenuCommand::CloseWindow => (Action::CloseWindow, false),
                 MenuCommand::Home => (Action::Open(Page::Home), true),
                 MenuCommand::Search => (Action::FocusSearch, true),
                 MenuCommand::LikedSongs => (Action::Open(Page::LikedSongs), true),
@@ -34155,6 +34158,26 @@ mod tests {
             repaint <= SAVE_SETTLE + PASS_SLACK && repaint > Duration::from_secs(1),
             "{repaint:?}"
         );
+    }
+
+    /// Close Window in the menu bar closes the mini player as well, whose
+    /// window has no title bar for AppKit to close it by. In the tray there
+    /// is no window to close.
+    #[test]
+    fn the_menu_bar_closes_a_window_without_a_title_bar() {
+        use crate::mac_menu::MenuCommand;
+        use fastframe_shell::Resident;
+        let mut app = headless_app();
+        let ctx = egui::Context::default();
+        app.actions.clear();
+        app.menu_picks = vec![MenuCommand::CloseWindow];
+        app.handle_app_menu(&ctx);
+        assert!(matches!(app.actions.as_slice(), [Action::CloseWindow]));
+        Resident::window_gone(&mut app);
+        app.actions.clear();
+        app.menu_picks = vec![MenuCommand::CloseWindow];
+        app.handle_app_menu(&ctx);
+        assert!(app.actions.is_empty());
     }
 
     /// A menu-bar pick made while Spotifast runs in the tray is applied by
