@@ -10942,6 +10942,30 @@ mod tests {
         }
     }
 
+    /// Settings keep the page's margin in the narrowest window: a row too
+    /// wide for its card would widen the card, and every card below it.
+    #[test]
+    fn settings_fit_the_narrowest_window_in_every_language() {
+        use clap::ValueEnum;
+        for &locale in crate::i18n::Locale::value_variants() {
+            let (ctx, mut app) = accessible_app("settings-narrow");
+            app.locale = locale;
+            app.open(Page::Settings);
+            // Tall enough for every section to be drawn.
+            let size = egui::vec2(crate::window::MAIN_MIN_SIZE[0], 8000.0);
+            view_frame_sized(&ctx, &mut app, vec![], App::frame_ui, size);
+            for (label, rect) in view_frame_sized(&ctx, &mut app, vec![], App::frame_ui, size) {
+                assert!(
+                    rect.right() <= size.x - 24.0,
+                    "{locale:?}: {label:?} ends at {} in a {} wide window",
+                    rect.right(),
+                    size.x
+                );
+            }
+            app.backend.shutdown();
+        }
+    }
+
     #[test]
     fn soloist_setup_states_render_in_both_themes() {
         let (ctx, mut app) = accessible_app("soloist");

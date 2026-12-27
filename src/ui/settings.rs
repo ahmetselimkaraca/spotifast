@@ -2166,12 +2166,13 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 |_ui| {},
             );
             // Three buttons are wider than a row's control slot; they get a
-            // line of their own under the words.
+            // line of their own under the words, or two in a narrow window:
+            // a line wider than the card would widen every card below it.
             if milkdrop_rows[1].matches(&needle, "MilkDrop")
                 || milkdrop_rows[5].matches(&needle, "MilkDrop")
             {
-                ui.horizontal(|ui| {
-                    ui.spacing_mut().item_spacing.x = 6.0;
+                ui.horizontal_wrapped(|ui| {
+                    ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
                     for (index, pack) in crate::milkdrop::PACKS.iter().enumerate() {
                         let label = match downloading {
                             Some(name) if name == pack.name => {
@@ -2335,8 +2336,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 ui.add_space(10.0);
                 eq_curve(ui, &palette, &crate::app::eq_settings(&app.settings));
                 ui.add_space(10.0);
+                // The preamplifier and the bands move closer in a narrow
+                // window, for the same reason the preset buttons wrap.
+                let gaps = crate::eq::BANDS.len() as f32;
+                let gap = (ui.available_width() - (gaps + 1.0) * EQ_SLIDER_WIDTH) / gaps;
                 ui.horizontal(|ui| {
-                    ui.spacing_mut().item_spacing.x = 14.0;
+                    ui.spacing_mut().item_spacing.x = gap.clamp(2.0, 14.0);
                     let on = app.settings.eq_on;
                     let mut preamp = app.settings.eq_preamp_db;
                     if eq_slider(
@@ -2820,6 +2825,9 @@ fn hertz(hz: f32) -> String {
     }
 }
 
+/// How wide each of the equalizer's sliders is, label included.
+const EQ_SLIDER_WIDTH: f32 = 30.0;
+
 /// One vertical slider in the app's own style: the track filled from
 /// 0 dB, the handle in the middle when flat, a double-click to put it
 /// back there. Returns whether it moved.
@@ -2828,7 +2836,7 @@ fn eq_slider(ui: &mut egui::Ui, palette: &Palette, label: &str, value: &mut f32,
     let range = crate::eq::RANGE_DB;
     ui.vertical(|ui| {
         let (rect, response) =
-            ui.allocate_exact_size(vec2(30.0, 118.0), egui::Sense::click_and_drag());
+            ui.allocate_exact_size(vec2(EQ_SLIDER_WIDTH, 118.0), egui::Sense::click_and_drag());
         let track = Rect::from_center_size(rect.center(), vec2(4.0, rect.height() - 20.0));
         let y_of = |db: f32| track.bottom() - (db + range) / (2.0 * range) * track.height();
         let mut changed = false;
