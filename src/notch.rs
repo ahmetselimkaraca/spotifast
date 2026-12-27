@@ -115,6 +115,13 @@ pub fn should_perform_collapse(is_expanded: bool) -> bool {
     is_expanded
 }
 
+/// Pure helper to determine whether a cursor exit must finish a collapse that
+/// the cursor stopped by coming back during it. The window keeps the card's
+/// size until a collapse completes, and takes clicks even where it is clear.
+pub fn should_finish_collapse(is_expanded: bool, is_card_sized: bool) -> bool {
+    !is_expanded && is_card_sized
+}
+
 /// Pure helper to determine whether the controller is actively animating,
 /// expanded, or waiting on scheduled transitions.
 pub fn is_controller_active(
@@ -382,6 +389,17 @@ mod tests {
 
         // Regular tracks allow saving
         assert!(can_toggle_saved(false));
+    }
+
+    /// The cursor coming back during a collapse stops it, and leaving again
+    /// before the card opens must finish it: the window would otherwise stay
+    /// at the card's size, unseen, and take clicks meant for what is below.
+    #[test]
+    fn a_collapse_the_cursor_interrupted_is_finished_when_it_leaves() {
+        assert!(should_finish_collapse(false, true));
+        // An open card collapses the usual way, and a collapsed one is done.
+        assert!(!should_finish_collapse(true, true));
+        assert!(!should_finish_collapse(false, false));
     }
 
     #[test]

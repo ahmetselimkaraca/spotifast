@@ -611,6 +611,9 @@ struct NotchController {
     collapsed_card_frame: NSRect,
     expanded_card_frame: NSRect,
     expanded: bool,
+    /// The window has the card's size: from the start of an expansion until
+    /// a collapse completes.
+    card_sized: bool,
     enabled: bool,
     is_minimized_or_background: bool,
     track: Option<NotchTrackInfo>,
@@ -803,6 +806,7 @@ fn update_geometry_with_frames(ctrl: &mut NotchController, frames: &NotchFrames)
             (ctrl.collapsed_frame, ctrl.collapsed_card_frame)
         };
         ctrl.window.setFrame_display(win_frame, false);
+        ctrl.card_sized = ctrl.expanded;
         ctrl.card_view.setFrame(card_frame);
         layout_card_subviews(ctrl, frames.expanded_card.size.width);
     }
@@ -1120,6 +1124,7 @@ pub fn init() {
         collapsed_card_frame: frames.collapsed_card,
         expanded_card_frame: frames.expanded_card,
         expanded: false,
+        card_sized: false,
         enabled: true,
         is_minimized_or_background: false,
         track: None,
@@ -1172,6 +1177,7 @@ fn perform_expand_locked(ctrl: &mut NotchController) {
 
         // Expand window frame immediately without animation
         ctrl.window.setFrame_display(ctrl.expanded_frame, false);
+        ctrl.card_sized = true;
 
         // Snappy, smooth Apple iOS Dynamic Island style vertical drop animation (260ms duration)
         NSAnimationContext::beginGrouping();
@@ -1227,6 +1233,7 @@ fn complete_collapse_locked(ctrl: &mut NotchController) {
     ctrl.card_view.setAlphaValue(0.0);
     ctrl.card_view.setFrame(ctrl.collapsed_card_frame);
     ctrl.window.setFrame_display(ctrl.collapsed_frame, false);
+    ctrl.card_sized = false;
 }
 
 fn handle_mouse_entered() {
@@ -1273,6 +1280,13 @@ fn handle_mouse_exited() {
         // Scheduled directly on the macOS run loop so minimized windows don't block collapse.
         ctrl.pending_collapse_at = Some(Instant::now() + std::time::Duration::from_millis(400));
         schedule_hover_timer(400, HoverTimerAction::Collapse);
+        crate::notch::wake();
+    } else if crate::notch::should_finish_collapse(ctrl.expanded, ctrl.card_sized) {
+        // The cursor came back while the card was closing, which stopped the
+        // timer that ends the collapse, and left before it opened again. The
+        // card may still be fading out: 200 ms is as long as that takes.
+        ctrl.collapsing_until = Some(Instant::now() + std::time::Duration::from_millis(200));
+        schedule_hover_timer(200, HoverTimerAction::CompleteCollapse);
         crate::notch::wake();
     }
 }
