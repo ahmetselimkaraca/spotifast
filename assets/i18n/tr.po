@@ -20,13 +20,13 @@ msgstr ""
 #: src/ui/sidebar.rs:180
 #, rust-format
 msgid "Pause {name}"
-msgstr "{name} duraklat"
+msgstr "Duraklat: {name}"
 
 #. Translators: The play button on a Library card. {name} is the playlist, album, artist, or podcast.
 #: src/ui/sidebar.rs:183
 #, rust-format
 msgid "Play {name}"
-msgstr "{name} çal"
+msgstr "Çal: {name}"
 
 #: src/ui/sidebar.rs:341 src/app.rs:5021 src/app.rs:35466
 #: src/ui/collection.rs:3685 src/ui/collection.rs:3980
@@ -59,11 +59,11 @@ msgstr "Son eklenenler"
 
 #: src/ui/sidebar.rs:398
 msgid "Local custom order"
-msgstr "Yerel özel sıralama"
+msgstr "Bu bilgisayardaki özel sıralama"
 
 #: src/ui/sidebar.rs:401
 msgid "Spotify custom order"
-msgstr "Spotify özel sıralaması"
+msgstr "Spotify’daki özel sıralama"
 
 #: src/ui/sidebar.rs:825
 msgid "Folder"
@@ -73,7 +73,7 @@ msgstr "Klasör"
 #: src/ui/sidebar.rs:1005 src/ui/search.rs:237
 #, rust-format
 msgid "Playlist • {owner}"
-msgstr "Çalma Listesi • {owner}"
+msgstr "Çalma listesi • {owner}"
 
 #: src/ui/sidebar.rs:1063 src/i18n.rs:283 src/i18n.rs:286 src/ui/keys.rs:395
 #: src/ui/palette.rs:123 src/ui/topbar.rs:321
@@ -107,7 +107,7 @@ msgstr "Çalma listesi oluştur"
 
 #: src/ui/sidebar.rs:1154
 msgid "Search Your Library"
-msgstr "Kitaplığında ara"
+msgstr "Kitaplığınızda ara"
 
 #: src/ui/sidebar.rs:1170
 msgid "Library"
@@ -131,16 +131,16 @@ msgstr "Sanatçılar"
 #: src/ui/sidebar.rs:1193 src/model.rs:923 src/ui/library.rs:27
 #: src/ui/palette.rs:133 src/ui/search.rs:734
 msgid "Podcasts"
-msgstr "Podcast'ler"
+msgstr "Podcast’ler"
 
 #. Translators: Library filter for playlists created by the signed-in user.
 #: src/ui/sidebar.rs:1206
 msgid "By You"
-msgstr "Senin oluşturdukların"
+msgstr "Oluşturduklarınız"
 
 #: src/ui/sidebar.rs:1229
 msgid "Search in Your Library"
-msgstr "Kitaplığında ara"
+msgstr "Kitaplığınızda ara"
 
 #: src/ui/sidebar.rs:1333 src/ui/widgets.rs:1564 src/app.rs:5056
 #: src/ui/artist.rs:293 src/ui/artist.rs:781 src/ui/home.rs:817
@@ -243,7 +243,7 @@ msgstr "Çalma listesine ekle"
 
 #: src/ui/player_bar.rs:637 src/ui/widgets.rs:850 src/ui/widgets.rs:1376
 msgid "Save to Liked Songs"
-msgstr "Beğenilenler'e kaydet"
+msgstr "Beğenilenler’e kaydet"
 
 #: src/ui/player_bar.rs:707 src/ui/dialogs.rs:42
 msgid "Done"
@@ -323,7 +323,7 @@ msgstr "Sıra"
 
 #: src/ui/player_bar.rs:1165 src/ui/lyrics.rs:392 src/ui/lyrics.rs:1223
 msgid "Lyrics"
-msgstr "Şarkı Sözleri"
+msgstr "Şarkı sözleri"
 
 #: src/ui/player_bar.rs:1185 src/ui/friends.rs:53
 msgid "Listening activity"
@@ -355,7 +355,7 @@ msgstr "Kalite seviyesi"
 
 #: src/ui/player_bar.rs:1270
 msgid "Decoded as"
-msgstr "Çözüldüğü biçim"
+msgstr "Kod çözme biçimi"
 
 #: src/ui/player_bar.rs:1275
 msgid "Output"
@@ -371,7 +371,7 @@ msgstr "Açık"
 
 #: src/ui/player_bar.rs:1285
 msgid "Normalization"
-msgstr "Normalleştirme"
+msgstr "Ses eşitleme"
 
 #: src/ui/queue.rs:80 src/ui/queue.rs:227
 msgid "Recent"
@@ -392,7 +392,7 @@ msgstr "Sırayı temizle"
 
 #: src/ui/queue.rs:392
 msgid "Playing from"
-msgstr "Şuradan çalınıyor"
+msgstr "Kaynak:"
 
 #: src/ui/queue.rs:412
 msgid "Now playing"
@@ -436,7 +436,7 @@ msgstr "Daha fazla yükle"
 #: src/ui/lyrics.rs:427 src/ui/lyrics.rs:1246
 msgctxt "lyrics"
 msgid "Follow"
-msgstr "Takip et"
+msgstr "Şarkıyı takip et"
 
 #: src/ui/lyrics.rs:457 src/ui/lyrics.rs:1297
 msgid "Play a song to see its lyrics."
@@ -502,7 +502,7 @@ msgstr "Dinleme etkinliği yok"
 
 #: src/ui/friends.rs:132
 msgid "What the people you follow play on Spotify shows here."
-msgstr "Takip ettiğin kişilerin Spotify'da dinledikleri burada görünür."
+msgstr "Takip ettiğiniz kişilerin Spotify’da dinledikleri burada görünür."
 
 #: src/ui/friends.rs:210
 #, rust-format
@@ -515,7 +515,7 @@ msgstr "Şu an dinliyor"
 
 #: src/ui/widgets.rs:821 src/ui/widgets.rs:1330
 msgid "Play next"
-msgstr "Sıradaki olarak çal"
+msgstr "Bir sonraki şarkı olarak çal"
 
 #: src/ui/widgets.rs:832 src/ui/widgets.rs:1341 src/ui/widgets.rs:1674
 msgid "Add to queue"
@@ -523,7 +523,7 @@ msgstr "Sıraya ekle"
 
 #: src/ui/widgets.rs:847 src/ui/widgets.rs:1373
 msgid "Remove from Liked Songs"
-msgstr "Beğenilenler'den kaldır"
+msgstr "Beğenilenler’den kaldır"
 
 #: src/ui/widgets.rs:866 src/ui/widgets.rs:1437 src/ui/keys.rs:349
 msgid "Remove from this playlist"
@@ -583,7 +583,7 @@ msgstr "Albüme git"
 
 #: src/ui/widgets.rs:1532
 msgid "Go to podcast"
-msgstr "Podcast'e git"
+msgstr "Podcast’e git"
 
 #: src/ui/widgets.rs:1544 src/ui/widgets.rs:1737 src/ui/prerelease.rs:275
 msgid "Copy link"
@@ -603,7 +603,7 @@ msgstr "Sanatçı ve şarkı adı"
 
 #: src/ui/widgets.rs:1587 src/ui/widgets.rs:1745 src/ui/prerelease.rs:279
 msgid "Open in Spotify"
-msgstr "Spotify'da aç"
+msgstr "Spotify’da aç"
 
 #: src/ui/widgets.rs:1604 src/ui/widgets.rs:1626
 msgid "End of track"
@@ -640,11 +640,11 @@ msgstr "Takip et"
 #: src/ui/widgets.rs:1686 src/ui/collection.rs:3767 src/ui/collection.rs:3790
 #: src/ui/show.rs:243
 msgid "Remove from Your Library"
-msgstr "Kitaplığından kaldır"
+msgstr "Kitaplığınızdan kaldır"
 
 #: src/ui/widgets.rs:1687 src/ui/collection.rs:3766
 msgid "Add to Your Library"
-msgstr "Kitaplığına ekle"
+msgstr "Kitaplığınıza ekle"
 
 #: src/ui/widgets.rs:1697 src/ui/dialogs.rs:482
 msgid "Edit details"
@@ -677,8 +677,8 @@ msgstr "{title}, {subtitle} çal"
 #, rust-format
 msgid "{name} + {count} more"
 msgid_plural "{name} + {count} more"
-msgstr[0] "{name} + {count} tane daha"
-msgstr[1] "{name} + {count} tane daha"
+msgstr[0] "{name} ve {count} şarkı daha"
+msgstr[1] "{name} ve {count} şarkı daha"
 
 #: src/ui/widgets.rs:3470
 msgid "Scroll left"
@@ -739,8 +739,8 @@ msgid ""
 "Proxy login applies to Web requests. Local playback uses this proxy only "
 "without a login."
 msgstr ""
-"Proxy girişi web istekleri için geçerlidir. Yerel çalma bu proxy'yi yalnızca "
-"kimlik doğrulamasız kullanır."
+"Proxy girişi web istekleri için geçerlidir. Yerel çalma bu proxy’yi yalnızca "
+"giriş gerektirmiyorsa kullanır."
 
 #: src/ui/widgets.rs:4333
 msgid ""
@@ -769,7 +769,7 @@ msgstr "Soloist başlatılıyor…"
 
 #: src/app.rs:2591
 msgid "Downloading Soloist from Spotify…"
-msgstr "Soloist Spotify'dan indiriliyor…"
+msgstr "Soloist Spotify’dan indiriliyor…"
 
 #: src/app.rs:2592 src/ui/soloist.rs:660 src/ui/soloist.rs:893
 msgid "Verifying Soloist…"
@@ -778,7 +778,7 @@ msgstr "Soloist doğrulanıyor…"
 #: src/app.rs:2594 src/ui/settings.rs:433 src/ui/settings.rs:723
 #: src/ui/login.rs:273
 msgid "Connecting to Spotify…"
-msgstr "Spotify'a bağlanıyor…"
+msgstr "Spotify’a bağlanıyor…"
 
 #. Translators: {size} includes its unit, such as 12.5 MB.
 #: src/app.rs:3619
@@ -796,7 +796,7 @@ msgstr[1] "Tanınmayan {count} dosya yerinde bırakıldı."
 
 #: src/app.rs:3642
 msgid "Playback is reconnecting. Try again once it is ready."
-msgstr "Oynatma yeniden bağlanıyor. Hazır olduğunda tekrar deneyin."
+msgstr "Çalma yeniden bağlanıyor. Hazır olduğunda tekrar deneyin."
 
 #: src/app.rs:3647
 msgid "The audio cache folder is a symbolic link."
@@ -828,7 +828,7 @@ msgstr ""
 #: src/app.rs:3966
 #, rust-format
 msgid "Spotifast {version} is available"
-msgstr "Spotifast {version} sürümü hazır"
+msgstr "Spotifast {version} yayımlandı"
 
 #: src/app.rs:3977
 msgid "Spotifast is up to date"
@@ -853,7 +853,7 @@ msgid ""
 "Spotify's new Soloist build kept crashing on this computer, so Spotifast "
 "went back to the previous one."
 msgstr ""
-"Spotify'ın yeni Soloist sürümü bu bilgisayarda sürekli çöktüğü için "
+"Spotify’ın yeni Soloist sürümü bu bilgisayarda sürekli çöktüğü için "
 "Spotifast önceki sürüme geri döndü."
 
 #: src/app.rs:4081
@@ -872,8 +872,8 @@ msgid ""
 "system credential store is unavailable. Unlock or enable it to keep the key."
 msgstr ""
 "Soloist bu anahtarı Spotifast kapanana kadar kullanacak ama kaydedemiyor: "
-"Sistemin kimlik bilgisi deposu kullanılamıyor. Anahtarı saklamak için depoyu "
-"açın veya etkinleştirin."
+"Sistemin kimlik bilgisi deposu kullanılamıyor. Anahtarı saklamak için "
+"deponun kilidini açın veya depoyu etkinleştirin."
 
 #: src/app.rs:4377
 #, rust-format
@@ -938,7 +938,7 @@ msgstr "{folder} açılamadı: {error}"
 #: src/app.rs:6434
 #, rust-format
 msgid "Added {skin} skin"
-msgstr "{skin} teması eklendi"
+msgstr "{skin} kaplaması eklendi"
 
 #: src/app.rs:6538
 msgid "Proxy applied. Restarting local playback."
@@ -1027,23 +1027,23 @@ msgstr "Çalma listesi güncellenemedi: {error}"
 #: src/app.rs:10898
 #, rust-format
 msgid "Playlist change failed: {error}"
-msgstr "Çalma listesi değişikliği başarısız oldu: {error}"
+msgstr "Çalma listesi değiştirilemedi: {error}"
 
 #: src/app.rs:10943
 msgid "Added to Your Library"
-msgstr "Kitaplığına eklendi"
+msgstr "Kitaplığınıza eklendi"
 
 #: src/app.rs:10945 src/app.rs:11220
 msgid "Removed from Your Library"
-msgstr "Kitaplığından kaldırıldı"
+msgstr "Kitaplığınızdan kaldırıldı"
 
 #: src/app.rs:11213
 msgid "Added to Liked Songs"
-msgstr "Beğenilenler'e eklendi"
+msgstr "Beğenilenler’e eklendi"
 
 #: src/app.rs:11215
 msgid "Removed from Liked Songs"
-msgstr "Beğenilenler'den kaldırıldı"
+msgstr "Beğenilenler’den kaldırıldı"
 
 #: src/app.rs:11217
 msgid "Following artist"
@@ -1055,7 +1055,7 @@ msgstr "Sanatçı takipten çıkarıldı"
 
 #: src/app.rs:11219
 msgid "Saved to Your Library"
-msgstr "Kitaplığına kaydedildi"
+msgstr "Kitaplığınıza kaydedildi"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:11230
@@ -1067,7 +1067,7 @@ msgstr "Kitaplığınız güncellenemedi: {error}"
 #: src/app.rs:11282
 #, rust-format
 msgid "Nothing on Spotify matches “{query}”"
-msgstr "Spotify'da “{query}” ile eşleşen bir şey yok"
+msgstr "Spotify’da “{query}” ile eşleşen bir şey yok"
 
 #. Translators: {query} is the words someone searched for; {error} is an error message.
 #: src/app.rs:11290
@@ -1083,7 +1083,7 @@ msgstr "Bu şarkı açılamıyor: {error}"
 
 #: src/app.rs:11657
 msgid "This episode's podcast is not on Spotify"
-msgstr "Bu bölümün podcast'i Spotify'da bulunmuyor"
+msgstr "Bu bölümün podcast’i Spotify’da bulunmuyor"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:11662
@@ -1099,7 +1099,7 @@ msgstr "Sıraya eklenemedi: {error}"
 
 #: src/app.rs:11993
 msgid "This song's album is not on Spotify"
-msgstr "Bu şarkının albümü Spotify'da bulunmuyor"
+msgstr "Bu şarkının albümü Spotify’da bulunmuyor"
 
 #: src/app.rs:12010
 msgid "Spotifast cannot open this kind of Spotify link"
@@ -1151,15 +1151,15 @@ msgstr "{name} sıraya eklenemedi: {error}"
 
 #: src/app.rs:14674
 msgid "This album has no playable songs to queue"
-msgstr "Bu albümde sıraya eklenebilecek çalınabilir şarkı yok"
+msgstr "Bu albümde sıraya eklenebilecek şarkı yok"
 
 #. Translators: {count} is a number of songs and {name} is an album name.
 #: src/app.rs:14683
 #, rust-format
 msgid "{count} song from {name} added to queue"
 msgid_plural "{count} songs from {name} added to queue"
-msgstr[0] "{count} şarkı ({name}) sıraya eklendi"
-msgstr[1] "{count} şarkı ({name}) sıraya eklendi"
+msgstr[0] "{name} içinden {count} şarkı sıraya eklendi"
+msgstr[1] "{name} içinden {count} şarkı sıraya eklendi"
 
 #. Translators: {count} is a number of songs.
 #: src/app.rs:14731
@@ -1214,8 +1214,8 @@ msgid ""
 "Spotify doesn't let apps reorder your playlists, so this order is saved on "
 "this computer"
 msgstr ""
-"Spotify uygulamaların çalma listelerinizi yeniden sıralamasına izin "
-"vermiyor, bu nedenle bu sıra bu bilgisayara kaydedildi"
+"Spotify, uygulamaların çalma listelerini yeniden sıralamasına izin vermediği "
+"için bu sıralama yalnızca bilgisayarınıza kaydedildi"
 
 #: src/app.rs:17111
 msgid "Restarting local playback"
@@ -1227,13 +1227,13 @@ msgstr "Yerel çalma için Spotify Premium gerekir"
 
 #: src/app.rs:17199
 msgid "Play history cleared"
-msgstr "Çalma geçmişi temizlendi"
+msgstr "Dinleme geçmişi temizlendi"
 
 #. Translators: {size} is a size in megabytes, such as 12.5.
 #: src/app.rs:17218
 #, rust-format
 msgid "Cleared {size} MB of artwork"
-msgstr "{size} MB albüm kapağı temizlendi"
+msgstr "Albüm kapağı önbelleğinden {size} MB temizlendi"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:17224
@@ -1261,11 +1261,11 @@ msgstr "Duraklatılamadı"
 
 #: src/app.rs:19175
 msgid "Couldn't skip"
-msgstr "Atlanamadı"
+msgstr "Sonraki şarkıya geçilemedi"
 
 #: src/app.rs:19176
 msgid "Couldn't go back"
-msgstr "Geri gidilemedi"
+msgstr "Önceki şarkıya dönülemedi"
 
 #: src/app.rs:19177
 msgid "Couldn't seek"
@@ -1304,7 +1304,7 @@ msgid ""
 "again."
 msgstr ""
 "Hiçbir ses çıkış cihazı bulunamadı. Bir cihaz bağlayın veya etkinleştirin, "
-"ardından tekrar çala basın."
+"ardından yeniden “Çal”a basın."
 
 #: src/app.rs:19297
 msgid ""
@@ -1326,8 +1326,8 @@ msgid ""
 "authorize it again in Settings too."
 msgstr ""
 "Spotify bu kapağı reddetti. Çalma listesinin size ait olduğunu kontrol edin "
-"ve görsel yükleme izni vermek için yeniden giriş yapın. Kendi Client ID'nizi "
-"kullanıyorsanız Ayarlar'dan da yeniden yetkilendirin."
+"ve görsel yükleme izni vermek için yeniden giriş yapın. Kendi Client ID’nizi "
+"kullanıyorsanız Ayarlar’dan da yeniden yetkilendirin."
 
 #: src/app.rs:19552
 msgid "Spotify rejected the image size. Choose a smaller image."
@@ -1365,7 +1365,7 @@ msgstr "“{name}” ayarını sil"
 msgid ""
 "Play the local files your playlists list from a folder on this computer."
 msgstr ""
-"Çalma listelerinizdeki yerel dosyaları bu bilgisayardaki bir klasörden çalın."
+"Çalma listelerinizdeki yerel dosyaları bu bilgisayardaki bir klasörden çalar."
 
 #. Translators: {count} is a number of songs, {folder} a folder on this computer.
 #: src/ui/settings.rs:409
@@ -1412,7 +1412,7 @@ msgstr "Spotify Soloist"
 
 #: src/ui/settings.rs:510
 msgid "Playback lossless setup key download updates"
-msgstr "Oynatma kayıpsız kurulum anahtar indirme güncellemeler"
+msgstr "çalma oynatma kayıpsız kurulum anahtar indirme güncelleme"
 
 #: src/ui/settings.rs:525
 msgid "Open folder"
@@ -1435,18 +1435,18 @@ msgid ""
 "You're still on the shared sign-in Spotifast used before, which Spotify can "
 "stop accepting at any time. Register Spotifast to keep listening."
 msgstr ""
-"Spotifast'ın önceden kullandığı paylaşılan girişi hâlâ kullanıyorsunuz ve "
-"Spotify onu her an kabul etmeyi bırakabilir. Dinlemeye devam etmek için "
-"Spotifast'ı kaydedin."
+"Spotifast’in önceden kullandığı ortak girişi hâlâ kullanıyorsunuz ve Spotify "
+"onu her an kabul etmeyi bırakabilir. Dinlemeye devam etmek için Spotifast "
+"kaydını oluşturun."
 
 #: src/ui/settings.rs:550
 msgid "Spotifast connects with the Client ID you registered with Spotify."
-msgstr "Spotifast, Spotify'a kaydettiğiniz Client ID ile bağlanır."
+msgstr "Spotifast, Spotify’da oluşturduğunuz Client ID ile bağlanır."
 
 #: src/ui/settings.rs:555 src/ui/dialogs.rs:62 src/ui/login.rs:456
 #: src/ui/mod.rs:468
 msgid "Register Spotifast"
-msgstr "Spotifast'ı kaydet"
+msgstr "Spotifast kaydını oluştur"
 
 #: src/ui/settings.rs:558
 msgid "It takes about two minutes in Spotify's developer dashboard."
@@ -1454,22 +1454,22 @@ msgstr "Spotify geliştirici panelinde yaklaşık iki dakika sürer."
 
 #: src/ui/settings.rs:563
 msgid "Spotifast registered"
-msgstr "Spotifast kaydedildi"
+msgstr "Spotifast kaydı oluşturuldu"
 
 #: src/ui/settings.rs:567
 msgid ""
 "Supported requests use your Client ID. Other requests use the shared sign-in."
 msgstr ""
-"Desteklenen istekler Client ID'nizi kullanır. Diğer istekler paylaşılan "
-"girişi kullanır."
+"Desteklenen istekler Client ID’nizi kullanır. Diğer istekler ortak girişi "
+"kullanır."
 
 #: src/ui/settings.rs:572
 msgid "Spotifast uses your Client ID for Spotify's Web API."
-msgstr "Spotifast, Spotify'ın Web API'si için Client ID'nizi kullanır."
+msgstr "Spotifast, Spotify’ın Web API’si için Client ID’nizi kullanır."
 
 #: src/ui/settings.rs:578
 msgid "Authorize your Client ID"
-msgstr "Client ID'nizi yetkilendirin"
+msgstr "Client ID’nizi yetkilendirin"
 
 #: src/ui/settings.rs:581
 msgid "Spotify opens in your browser to verify the account."
@@ -1505,7 +1505,7 @@ msgstr "Bu bilgisayar bir Spotify Connect cihazıdır."
 #: src/ui/settings.rs:717
 msgctxt "playback status"
 msgid "Setting up"
-msgstr "Ayarlanıyor"
+msgstr "Hazırlanıyor"
 
 #: src/ui/settings.rs:722
 msgctxt "playback status"
@@ -1519,7 +1519,7 @@ msgstr "Ağ bekleniyor"
 
 #: src/ui/settings.rs:730
 msgid "Waiting for network connectivity to resume playback."
-msgstr "Oynatmaya devam etmek için ağ bağlantısı bekleniyor."
+msgstr "Çalmaya devam etmek için ağ bağlantısı bekleniyor."
 
 #: src/ui/settings.rs:735
 msgctxt "playback status"
@@ -1529,15 +1529,15 @@ msgstr "Kullanılamıyor"
 #: src/ui/settings.rs:740
 msgctxt "playback status"
 msgid "Not set up"
-msgstr "Ayarlanmadı"
+msgstr "Kurulmadı"
 
 #: src/ui/settings.rs:743
 msgid "Requires Spotify Premium and a one-time browser sign-in."
-msgstr "Spotify Premium ve tarayıcıda bir kerelik oturum açma gerektirir."
+msgstr "Spotify Premium ve tarayıcıda bir kerelik giriş gerektirir."
 
 #: src/ui/settings.rs:745
 msgid "Enable playback here"
-msgstr "Burada çalmayı etkinleştir"
+msgstr "Bu bilgisayarda çalmayı etkinleştir"
 
 #: src/ui/settings.rs:752
 msgid "Playback on this computer"
@@ -1577,11 +1577,11 @@ msgstr "Bu ayarları uygulamak için yerel çalmayı yeniden başlatın."
 
 #: src/ui/settings.rs:763
 msgid "Show in Dock"
-msgstr "Dock'ta göster"
+msgstr "Dock’ta göster"
 
 #: src/ui/settings.rs:764
 msgid "Start with your computer"
-msgstr "Bilgisayarla başlat"
+msgstr "Bilgisayar açılınca başlat"
 
 #. Translators: {status} is a playback state such as Ready or Not set up.
 #: src/ui/settings.rs:778
@@ -1595,7 +1595,7 @@ msgstr "Cihaz adı"
 
 #: src/ui/settings.rs:783
 msgid "How this computer appears in Spotify Connect."
-msgstr "Bu bilgisayarın Spotify Connect'te nasıl görüneceği."
+msgstr "Bu bilgisayarın Spotify Connect’te nasıl görüneceği."
 
 #: src/ui/settings.rs:786 src/ui/soloist.rs:856 src/ui/soloist.rs:1035
 msgid "Audio quality"
@@ -1639,8 +1639,8 @@ msgid ""
 "More buffering can prevent clicks on busy computers. Less buffering makes "
 "controls respond sooner."
 msgstr ""
-"Daha fazla arabellek yoğun bilgisayarlarda çıtırtıları önleyebilir. Daha az "
-"arabellek kontrollerin daha hızlı tepki vermesini sağlar."
+"Daha büyük arabellek, yoğun çalışan bilgisayarlarda çıtırtıları önleyebilir. "
+"Daha küçük arabellek, kontrollerin daha hızlı tepki vermesini sağlar."
 
 #: src/ui/settings.rs:826
 msgid "Save downloaded audio for later playback."
@@ -1657,8 +1657,8 @@ msgstr "MacBook çentik araç takımı"
 #: src/ui/settings.rs:834
 msgid "Show interactive Now Playing widget when hovering over the notch."
 msgstr ""
-"İmleç çentiğin üzerine getirildiğinde etkileşimli Şu An Çalan araç takımını "
-"göster."
+"İmleç çentiğin üzerine getirildiğinde etkileşimli “Şu an çalıyor” araç "
+"takımını gösterir."
 
 #: src/ui/settings.rs:838
 msgid "Local files"
@@ -1669,7 +1669,7 @@ msgid ""
 "When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from "
 "its menu-bar icon."
 msgstr ""
-"Kapalıyken Spotifast yalnızca menü çubuğunda kalır ve Cmd+Tab'de görünmez. "
+"Kapalıyken Spotifast yalnızca menü çubuğunda kalır ve Cmd+Tab’de görünmez. "
 "Menü çubuğundaki simgesinden açın."
 
 #: src/ui/settings.rs:849
@@ -1765,7 +1765,7 @@ msgstr "Çalar çubuğu görselleştiricisi"
 
 #: src/ui/settings.rs:1212
 msgid "Click player bar to change visualizer"
-msgstr "Görselleştiriciyi değiştirmek için oynatma çubuğuna tıkla"
+msgstr "Görselleştiriciyi değiştirmek için çalar çubuğuna tıklayın"
 
 #: src/ui/settings.rs:1221
 msgid "Light mode theme"
@@ -1835,28 +1835,27 @@ msgid ""
 "Middle-click a list, then move the pointer to scroll it. Off by default, "
 "because a middle click usually pastes on Linux."
 msgstr ""
-"Bir listeye orta tıklayın ve kaydırmak için imleci hareket ettirin. Linux'ta "
+"Bir listeye orta tıklayın ve kaydırmak için imleci hareket ettirin. Linux’ta "
 "orta tıklama genellikle yapıştırdığı için varsayılan olarak kapalıdır."
 
 #: src/ui/settings.rs:1304
 msgid ""
 "Draw Spotifast's own title bar and window buttons instead of the desktop's."
 msgstr ""
-"Masaüstü ortamının başlık çubuğu ve pencere düğmeleri yerine Spotifast'in "
+"Masaüstü ortamının başlık çubuğu ve pencere düğmeleri yerine Spotifast’in "
 "kendi başlık çubuğunu ve pencere düğmelerini çizer."
 
 #: src/ui/settings.rs:1312
 msgid ""
 "Show the song moving behind the player bar's controls while it plays here."
 msgstr ""
-"Şarkı burada çalarken çalar çubuğu kontrollerinin arkasında hareket eden "
-"dalga formunu gösterir."
+"Şarkı burada çalarken kontrollerin arkasında hareketli bir görsel gösterir."
 
 #: src/ui/settings.rs:1317
 msgid "Allow clicks on empty player bar space to cycle the visualizer."
 msgstr ""
-"Oynatma çubuğundaki boş alana tıklayarak görselleştiriciyi değiştirmeye izin "
-"ver."
+"Çalar çubuğundaki boş alana tıklayarak görselleştiriciyi değiştirmenizi "
+"sağlar."
 
 #: src/ui/settings.rs:1320 src/ui/settings.rs:2114
 msgid "Frame rate"
@@ -1868,7 +1867,7 @@ msgid ""
 "fewer resources. MilkDrop has its own."
 msgstr ""
 "Çalar çubuğu ve mini çalar görselleştiricilerinin ne sıklıkla çizildiği. "
-"Daha düşük kare hızları daha az kaynak kullanır. MilkDrop'un kendi ayarı "
+"Daha düşük kare hızları daha az kaynak kullanır. MilkDrop’un kendi ayarı "
 "vardır."
 
 #: src/ui/settings.rs:1476
@@ -1902,7 +1901,7 @@ msgid ""
 "macOS and Windows."
 msgstr ""
 "Kapalı, ortam değişkenlerini yok sayar. Sistem, bu değişkenleri ve macOS ile "
-"Windows'ta işletim sistemi proxy'sini kullanır."
+"Windows’ta işletim sistemi proxy’sini kullanır."
 
 #: src/ui/settings.rs:1742 src/ui/login.rs:609
 msgid "Apply settings"
@@ -1914,7 +1913,7 @@ msgstr "Proxy kullanılmıyor."
 
 #: src/ui/settings.rs:1755
 msgid "Using the system proxy."
-msgstr "Sistem proxy'si kullanılıyor."
+msgstr "Sistem proxy’si kullanılıyor."
 
 #: src/ui/settings.rs:1767 src/ui/keys.rs:409
 msgid "Mini player"
@@ -1930,7 +1929,7 @@ msgstr "Mini çaları görev çubuğunda göster"
 
 #: src/ui/settings.rs:1770
 msgid "Random skin"
-msgstr "Rastgele tema"
+msgstr "Rastgele kaplama"
 
 #: src/ui/settings.rs:1771
 msgid "Winamp"
@@ -1949,22 +1948,23 @@ msgid ""
 "Use a Winamp or Windows Media Player skin. Press Ctrl+M to return. Drop a "
 "skin on either window to add it."
 msgstr ""
-"Bir Winamp veya Windows Media Player teması kullanın. Geri dönmek için "
-"Ctrl+M tuşlarına basın. Eklemek için bir temayı pencerelerden birine bırakın."
+"Bir Winamp veya Windows Media Player kaplaması kullanın. Geri dönmek için "
+"Ctrl+M tuşlarına basın. Eklemek için bir kaplamayı pencerelerden birine "
+"bırakın."
 
 #: src/ui/settings.rs:1792
 msgid ""
 "Use a Winamp or Windows Media Player skin. Press Cmd+Shift+M to return. Drop "
 "a skin on either window to add it."
 msgstr ""
-"Bir Winamp veya Windows Media Player teması kullanın. Geri dönmek için "
-"Cmd+Shift+M tuşlarına basın. Eklemek için bir temayı pencerelerden birine "
+"Bir Winamp veya Windows Media Player kaplaması kullanın. Geri dönmek için "
+"Cmd+Shift+M tuşlarına basın. Eklemek için bir kaplamayı pencerelerden birine "
 "bırakın."
 
 #: src/ui/settings.rs:1803 src/ui/settings.rs:1890
 msgid "Classic .wsz skins. Find more at the Winamp Skin Museum."
 msgstr ""
-"Klasik .wsz temaları. Daha fazlasını Winamp Skin Museum'da bulabilirsiniz."
+"Klasik .wsz kaplamaları. Daha fazlasını Winamp Skin Museum’da bulabilirsiniz."
 
 #: src/ui/settings.rs:1814 src/ui/settings.rs:1943
 msgid ""
@@ -1976,7 +1976,7 @@ msgstr ""
 
 #: src/ui/settings.rs:1821
 msgid "Pick another skin each time the mini player opens."
-msgstr "Mini çalar her açıldığında başka bir tema seçer."
+msgstr "Mini çalar her açıldığında başka bir kaplama seçer."
 
 #: src/ui/settings.rs:1824 src/ui/winamp/mod.rs:861
 msgid "Size"
@@ -1984,7 +1984,7 @@ msgstr "Boyut"
 
 #: src/ui/settings.rs:1825
 msgid "Whole-number scaling keeps skin pixels sharp."
-msgstr "Tam sayılı ölçeklendirme tema piksellerini keskin tutar."
+msgstr "Tam sayılı ölçeklendirme kaplama piksellerini keskin tutar."
 
 #: src/ui/settings.rs:1830
 msgid "Keep the mini player above everything else."
@@ -2008,11 +2008,11 @@ msgstr "Kaplama klasörü"
 
 #: src/ui/settings.rs:1847
 msgid "Winamp and Windows Media Player skins are both kept here."
-msgstr "Winamp ve Windows Media Player kaplamalarının ikisi de burada tutulur."
+msgstr "Hem Winamp hem de Windows Media Player kaplamaları burada tutulur."
 
 #: src/ui/settings.rs:1855
 msgid "Switch to it"
-msgstr "Bu temaya geç"
+msgstr "Mini çalara geç"
 
 #: src/ui/settings.rs:1899
 msgid "Skin Museum"
@@ -2025,7 +2025,7 @@ msgstr "Windows Media Player Kaplama Koleksiyonu"
 #: src/ui/settings.rs:1974
 #, rust-format
 msgid "Installed skins are in {folder}. None of this kind yet."
-msgstr "Yüklü temalar {folder} içinde. Bu türden henüz yok."
+msgstr "Yüklü kaplamalar {folder} içinde. Bu türden henüz yok."
 
 #: src/ui/settings.rs:2063
 msgid "MilkDrop window"
@@ -2117,8 +2117,8 @@ msgid ""
 "Your screen refreshes at {hz} Hz. Higher rates do not add visible frames. "
 "Uncapped draws as fast as possible."
 msgstr ""
-"Ekranınız {hz} Hz yenileme hızına sahip. Daha yüksek hızlar görünür kare "
-"eklemez. Sınırsız, mümkün olan en hızlı şekilde çizer."
+"Ekranınız {hz} Hz yenileme hızına sahip. Daha yüksek hızlar gözle görülür "
+"bir fark yaratmaz. Sınırsız, mümkün olan en hızlı şekilde çizer."
 
 #: src/ui/settings.rs:2130
 msgid "Resolution"
@@ -2126,8 +2126,7 @@ msgstr "Çözünürlük"
 
 #: src/ui/settings.rs:2133
 msgid "Half and Quarter use fewer resources and scale the image back up."
-msgstr ""
-"Yarım ve Çeyrek daha az kaynak kullanır ve görüntüyü yeniden ölçeklendirir."
+msgstr "Yarım ve Çeyrek daha az kaynak kullanır, görüntü sonra büyütülür."
 
 #. Translators: search keywords for the MilkDrop preset download buttons.
 #: src/ui/settings.rs:2140
@@ -2202,25 +2201,23 @@ msgstr "{folder} konumunda saklanır"
 
 #: src/ui/settings.rs:2381
 msgid "Play history"
-msgstr "Çalma geçmişi"
+msgstr "Dinleme geçmişi"
 
 #. Translators: {file} is the path of the play history file.
 #: src/ui/settings.rs:2385
 #, rust-format
 msgid "Tracks played here are stored in {file}. This file is never uploaded."
 msgstr ""
-"Burada çalınan parçalar {file} dosyasında saklanır. Bu dosya asla karşıya "
-"yüklenmez."
+"Burada çalınan parçalar {file} dosyasında saklanır. Bu dosya hiçbir yere "
+"gönderilmez."
 
 #: src/ui/settings.rs:2390
 msgid "Sign-in"
-msgstr "Oturum Açma"
+msgstr "Oturum bilgileri"
 
 #: src/ui/settings.rs:2393
 msgid "Sign-ins are saved in the system credential store when available."
-msgstr ""
-"Oturum bilgileri kullanılabilir olduğunda sistem kimlik bilgisi deposuna "
-"kaydedilir."
+msgstr "Oturum bilgileri, mümkünse sistemin kimlik bilgisi deposunda saklanır."
 
 #: src/ui/settings.rs:2402 src/ui/settings.rs:2510
 msgid "Checking…"
@@ -2240,7 +2237,7 @@ msgstr "Temizleniyor…"
 
 #: src/ui/settings.rs:2426
 msgid "Clear audio"
-msgstr "Sesi temizle"
+msgstr "Ses önbelleğini temizle"
 
 #: src/ui/settings.rs:2443
 msgid "Clear history"
@@ -2260,14 +2257,15 @@ msgstr "Otomatik güncelle"
 
 #: src/ui/settings.rs:2463
 msgid "Checks GitHub once a day. No personal data is sent."
-msgstr "GitHub'ı günde bir kez kontrol eder. Hiçbir kişisel veri gönderilmez."
+msgstr "GitHub’ı günde bir kez denetler. Hiçbir kişisel veri gönderilmez."
 
 #: src/ui/settings.rs:2470
 msgid ""
 "Downloads new releases in the background and installs them the next time "
 "Spotifast starts."
 msgstr ""
-"Yeni sürümleri arka planda indirir ve Spotifast bir sonraki açılışta yükler."
+"Yeni sürümleri arka planda indirir ve Spotifast’in bir sonraki açılışında "
+"yükler."
 
 #: src/ui/settings.rs:2504 src/ui/show.rs:42
 msgid "About"
@@ -2382,12 +2380,12 @@ msgid ""
 "Spotify's own player, running on this computer. Spotifast sets it up and "
 "keeps it updated."
 msgstr ""
-"Bu bilgisayarda çalışan, Spotify'ın kendi oynatıcısı. Spotifast onu kurar ve "
+"Bu bilgisayarda çalışan, Spotify’ın kendi oynatıcısı. Spotifast onu kurar ve "
 "güncel tutar."
 
 #: src/ui/soloist.rs:326
 msgid "Get your personal key from Spotify."
-msgstr "Kişisel anahtarınızı Spotify'dan alın."
+msgstr "Kişisel anahtarınızı Spotify’dan alın."
 
 #: src/ui/soloist.rs:327
 msgid "Spotifast downloads the player."
@@ -2423,7 +2421,7 @@ msgstr ""
 
 #: src/ui/soloist.rs:389
 msgid "Copy your key from Spotify's Soloist page."
-msgstr "Anahtarınızı Spotify'ın Soloist sayfasından kopyalayın."
+msgstr "Anahtarınızı Spotify’ın Soloist sayfasından kopyalayın."
 
 #: src/ui/soloist.rs:404
 msgid "Paste it here."
@@ -2443,14 +2441,14 @@ msgstr "Soloist başlatılıyor"
 
 #: src/ui/soloist.rs:466
 msgid "Checking your key and starting Spotify's player."
-msgstr "Anahtarınız denetleniyor ve Spotify'ın oynatıcısı başlatılıyor."
+msgstr "Anahtarınız denetleniyor ve Spotify’ın oynatıcısı başlatılıyor."
 
 #: src/ui/soloist.rs:477
 msgid ""
 "This is taking longer than usual. Spotify may be busy, so it's safe to wait."
 msgstr ""
-"Bu işlem normalden uzun sürüyor. Spotify yoğun olabilir, güvenle "
-"bekleyebilirsiniz."
+"Bu işlem normalden uzun sürüyor. Spotify yoğun olabilir, biraz beklemenizde "
+"sakınca yok."
 
 #: src/ui/soloist.rs:493 src/ui/soloist.rs:791
 msgid "Downloading Soloist"
@@ -2458,7 +2456,7 @@ msgstr "Soloist indiriliyor"
 
 #: src/ui/soloist.rs:494 src/ui/soloist.rs:789
 msgid "Directly from Spotify, to this computer."
-msgstr "Doğrudan Spotify'dan bu bilgisayara."
+msgstr "Doğrudan Spotify’dan bu bilgisayara."
 
 #. Translators: {received} and {total} are numbers of megabytes.
 #. Translators: {received} and {total} are sizes in megabytes, such as 12.5.
@@ -2469,7 +2467,7 @@ msgstr "{received} / {total} MB"
 
 #: src/ui/soloist.rs:553
 msgid "Choose Soloist in Spotify"
-msgstr "Spotify'da Soloist’i seçin"
+msgstr "Spotify’da Soloist’i seçin"
 
 #: src/ui/soloist.rs:554
 msgid "You only do this once, on the same network."
@@ -2563,7 +2561,8 @@ msgstr "Soloist yeniden bağlanıyor…"
 #: src/ui/soloist.rs:753
 msgid "Keep browsing. A song you choose now starts when it's back."
 msgstr ""
-"Göz atmaya devam edin. Şimdi seçtiğiniz şarkı, bağlantı dönünce başlar."
+"Göz atmaya devam edin. Şimdi seçtiğiniz şarkı, bağlantı yeniden kurulunca "
+"başlar."
 
 #: src/ui/soloist.rs:761 src/ui/soloist.rs:770
 msgid "Soloist isn't running"
@@ -2571,7 +2570,7 @@ msgstr "Soloist çalışmıyor"
 
 #: src/ui/soloist.rs:779
 msgid "Soloist needs your key"
-msgstr "Soloist anahtarınıza ihtiyaç duyuyor"
+msgstr "Soloist için anahtarınız gerekiyor"
 
 #: src/ui/soloist.rs:780 src/ui/soloist.rs:901
 msgid "Spotifast can't find the key you saved."
@@ -2588,23 +2587,24 @@ msgstr "Soloist’in yeniden bağlanması gerekiyor"
 #: src/ui/soloist.rs:801
 msgid "Spotify signed it out on this computer. Choose it once more in Spotify."
 msgstr ""
-"Spotify bu bilgisayarda oturumunu kapattı. Spotify'da bir kez daha seçin."
+"Spotify, Soloist’in bu bilgisayardaki oturumunu kapattı. Spotify’da bir kez "
+"daha seçin."
 
 #: src/ui/soloist.rs:807
 msgid "Spotify hasn't listed Soloist yet"
-msgstr "Spotify henüz Soloist’i listelemedi"
+msgstr "Soloist henüz Spotify’da görünmüyor"
 
 #: src/ui/soloist.rs:810
 msgid ""
 "Soloist is running. Playing a song on it from the Spotify app usually helps."
 msgstr ""
-"Soloist çalışıyor. Spotify uygulamasından onda bir şarkı çalmak genellikle "
-"işe yarar."
+"Soloist çalışıyor. Spotify uygulamasından Soloist’te bir şarkı çalmak "
+"genellikle işe yarar."
 
 #: src/ui/soloist.rs:840
 msgid "Spotify's own player, running on this computer. Requires Premium."
 msgstr ""
-"Bu bilgisayarda çalışan, Spotify'ın kendi oynatıcısı. Premium gerektirir."
+"Bu bilgisayarda çalışan, Spotify’ın kendi oynatıcısı. Premium gerektirir."
 
 #: src/ui/soloist.rs:847
 msgid "Status"
@@ -2622,8 +2622,8 @@ msgstr "Soloist, bir değişikliği uygulamak için yeniden başlar."
 msgid ""
 "Keep songs at a similar loudness. Off plays each one as it was mastered."
 msgstr ""
-"Şarkıları benzer bir ses düzeyinde tutar. Kapalıyken her şarkı master "
-"edildiği gibi çalar."
+"Şarkıları benzer bir ses düzeyinde tutar. Kapalıyken her şarkı kendi özgün "
+"ses düzeyinde çalınır."
 
 #: src/ui/soloist.rs:869
 msgid "Spotify access"
@@ -2631,7 +2631,7 @@ msgstr "Spotify erişimi"
 
 #: src/ui/soloist.rs:872
 msgid "Made for you, listening activity and Spotify lyrics."
-msgstr "Senin için hazırlandı, dinleme etkinliği ve Spotify şarkı sözleri."
+msgstr "“Sizin için hazırlandı”, dinleme etkinliği ve Spotify şarkı sözleri."
 
 #: src/ui/soloist.rs:877
 msgid "Turn off Soloist"
@@ -2692,8 +2692,7 @@ msgstr ""
 
 #: src/soloist/mod.rs:83
 msgid "Spotify hasn't confirmed your sign-in yet. Try again in a moment."
-msgstr ""
-"Spotify oturum açma işleminizi henüz onaylamadı. Biraz sonra yeniden deneyin."
+msgstr "Spotify girişinizi henüz onaylamadı. Biraz sonra yeniden deneyin."
 
 #: src/soloist/mod.rs:85
 msgid "That doesn't look like a Soloist key."
@@ -2731,11 +2730,11 @@ msgstr "Soloist beklenmedik şekilde durdu."
 
 #: src/soloist/mod.rs:100
 msgid "Soloist keeps losing its connection."
-msgstr "Soloist bağlantısını sürekli kaybediyor."
+msgstr "Soloist’in bağlantısı sürekli kopuyor."
 
 #: src/soloist/mod.rs:101
 msgid "Soloist lost its audio output."
-msgstr "Soloist ses çıkışını kaybetti."
+msgstr "Soloist’in ses çıkışı kesildi."
 
 #: src/soloist/mod.rs:104
 msgid ""
@@ -2748,7 +2747,7 @@ msgid ""
 "Spotify's current Soloist build keeps crashing on this computer. Use the "
 "built-in player until Spotify publishes a new one."
 msgstr ""
-"Spotify'ın güncel Soloist sürümü bu bilgisayarda sürekli çöküyor. Spotify "
+"Spotify’ın güncel Soloist sürümü bu bilgisayarda sürekli çöküyor. Spotify "
 "yenisini yayımlayana kadar yerleşik oynatıcıyı kullanın."
 
 #: src/api/models.rs:296
@@ -2812,7 +2811,7 @@ msgstr "Bölümler"
 
 #: src/model.rs:1093
 msgid "Singles & EPs"
-msgstr "Tekliler ve EP'ler"
+msgstr "Tekliler ve EP’ler"
 
 #: src/model.rs:1094
 msgid "Compilations"
@@ -2863,7 +2862,7 @@ msgid ""
 "The themes folder has more than 512 entries. Keep fewer files there to list "
 "the custom palettes."
 msgstr ""
-"Temalar klasöründe 512'den fazla öğe var. Özel paletleri listelemek için "
+"Temalar klasöründe 512’den fazla öğe var. Özel paletleri listelemek için "
 "orada daha az dosya bulundurun."
 
 #: src/theme.rs:244
@@ -2915,7 +2914,7 @@ msgstr "Bu kategoride hiçbir şey yok."
 
 #: src/ui/artist.rs:294
 msgid "Fans also like"
-msgstr "Hayranlar bunları da beğendi"
+msgstr "Hayranlar bunları da beğeniyor"
 
 #: src/ui/artist.rs:445
 #, rust-format
@@ -2936,7 +2935,7 @@ msgstr[1] "{count} şarkı beğendiniz"
 
 #: src/ui/artist.rs:687
 msgid "Release countdown"
-msgstr "Yayımlanmaya geri sayım"
+msgstr "Çıkışa geri sayım"
 
 #. Translators: {count} is the number of people who listened
 #. to an artist in the last 28 days, as Spotify counts them.
@@ -3023,7 +3022,7 @@ msgstr "Disk {number}"
 
 #: src/ui/collection.rs:3058 src/ui/home.rs:931
 msgid "Your top songs"
-msgstr "En çok dinlediğin şarkılar"
+msgstr "En çok dinlediğiniz şarkılar"
 
 #: src/ui/collection.rs:3676
 msgid "Collaborative Playlist"
@@ -3039,15 +3038,15 @@ msgstr "Gizli çalma listesi"
 
 #: src/ui/collection.rs:3789
 msgid "Save to Your Library"
-msgstr "Kitaplığına kaydet"
+msgstr "Kitaplığınıza kaydet"
 
 #. Translators: {count} is the number of people who saved a playlist.
 #: src/ui/collection.rs:4100
 #, rust-format
 msgid "{count} save"
 msgid_plural "{count} saves"
-msgstr[0] "{count} kaydetme"
-msgstr[1] "{count} kaydetme"
+msgstr[0] "{count} kez kaydedildi"
+msgstr[1] "{count} kez kaydedildi"
 
 #. Translators: {count} is a number of songs and {duration} their total
 #. length, such as "2 hr 13 min".
@@ -3086,11 +3085,11 @@ msgstr "{name} (bu bilgisayar)"
 
 #: src/ui/devices.rs:142
 msgid "Setting up…"
-msgstr "Ayarlanıyor…"
+msgstr "Hazırlanıyor…"
 
 #: src/ui/devices.rs:144
 msgid "Set up playback here"
-msgstr "Burada çalmayı ayarla"
+msgstr "Bu bilgisayarda çalmayı ayarla"
 
 #: src/ui/devices.rs:207
 msgid "Connecting…"
@@ -3118,7 +3117,7 @@ msgstr "Ses çıkışları aranıyor…"
 
 #: src/ui/devices.rs:519
 msgid "No devices found. Open Spotify on another device, then refresh."
-msgstr "Cihaz bulunamadı. Başka bir cihazda Spotify'ı açın ve yenileyin."
+msgstr "Cihaz bulunamadı. Başka bir cihazda Spotify’ı açın ve yenileyin."
 
 #: src/ui/devices.rs:537
 msgid "This computer"
@@ -3138,7 +3137,7 @@ msgstr "Burada çal"
 
 #: src/ui/dialogs.rs:56
 msgid "Register Spotifast with Spotify"
-msgstr "Spotifast'ı Spotify'a kaydet"
+msgstr "Spotify’da Spotifast kaydı oluştur"
 
 #: src/ui/dialogs.rs:58
 msgid ""
@@ -3146,9 +3145,10 @@ msgid ""
 "offers it, and Spotify can stop accepting it at any time. Register Spotifast "
 "so nothing stops your music. It takes about two minutes."
 msgstr ""
-"Spotifast'ın önceden kullandığı paylaşılan girişi kullanıyorsunuz. Spotifast "
+"Spotifast’in önceden kullandığı ortak girişi kullanıyorsunuz. Spotifast "
 "artık bunu sunmuyor ve Spotify onu her an kabul etmeyi bırakabilir. "
-"Müziğinizin kesilmemesi için Spotifast'ı kaydedin. Yaklaşık iki dakika sürer."
+"Müziğinizin kesilmemesi için Spotifast kaydını oluşturun. Yaklaşık iki "
+"dakika sürer."
 
 #: src/ui/dialogs.rs:76
 msgid "Delete playlist?"
@@ -3156,14 +3156,15 @@ msgstr "Çalma listesi silinsin mi?"
 
 #: src/ui/dialogs.rs:78
 msgid "Remove from Your Library?"
-msgstr "Kitaplığından kaldırılsın mı?"
+msgstr "Kitaplığınızdan kaldırılsın mı?"
 
 #. Translators: {name} is a playlist name.
 #: src/ui/dialogs.rs:86
 #, rust-format
 msgid "Delete “{name}”? You can recover it from Spotify for 90 days."
 msgstr ""
-"“{name}” silinsin mi? 90 gün boyunca Spotify üzerinden kurtarabilirsiniz."
+"“{name}” silinsin mi? 90 gün boyunca Spotify üzerinden geri "
+"yükleyebilirsiniz."
 
 #. Translators: {name} is a playlist name.
 #: src/ui/dialogs.rs:89
@@ -3178,7 +3179,7 @@ msgstr "İptal"
 
 #: src/ui/dialogs.rs:133
 msgid "Songs already in this playlist"
-msgstr "Bu çalma listesinde zaten bulunan şarkılar"
+msgstr "Bu şarkılar bu çalma listesinde zaten var"
 
 #: src/ui/dialogs.rs:135
 msgid "Song already in this playlist"
@@ -3201,8 +3202,8 @@ msgid ""
 "Playback needs Spotify Premium. Free accounts can browse and search, but "
 "cannot play music through Spotifast."
 msgstr ""
-"Çalma için Spotify Premium gerekir. Ücretsiz hesaplar göz atabilir ve "
-"arayabilir, ancak Spotifast üzerinden müzik çalamaz."
+"Çalma için Spotify Premium gerekir. Ücretsiz hesaplar gezinebilir ve arama "
+"yapabilir, ancak Spotifast üzerinden müzik çalamaz."
 
 #: src/ui/dialogs.rs:244
 msgid "OK"
@@ -3245,10 +3246,10 @@ msgid_plural ""
 "“{first}”, “{second}”, and {count} more are already in “{playlist}”. Add "
 "them anyway?"
 msgstr[0] ""
-"“{first}”, “{second}” ve {count} şarkı daha zaten “{playlist}” içinde var. "
+"“{first}”, “{second}” ve {count} şarkı daha “{playlist}” içinde bulunuyor. "
 "Yine de eklensin mi?"
 msgstr[1] ""
-"“{first}”, “{second}” ve {count} şarkı daha zaten “{playlist}” içinde var. "
+"“{first}”, “{second}” ve {count} şarkı daha “{playlist}” içinde bulunuyor. "
 "Yine de eklensin mi?"
 
 #: src/ui/dialogs.rs:400
@@ -3314,11 +3315,11 @@ msgstr "Kaydet"
 
 #: src/ui/home.rs:348
 msgid "Made for you"
-msgstr "Senin İçin Hazırlandı"
+msgstr "Sizin için hazırlandı"
 
 #: src/ui/home.rs:378
 msgid "Your top mixes"
-msgstr "En çok dinlediğin mix'ler"
+msgstr "Sizin için en iyi mix’ler"
 
 #: src/ui/home.rs:400 src/ui/new_releases.rs:25
 msgid "New releases"
@@ -3328,11 +3329,11 @@ msgstr "Yeni çıkanlar"
 #: src/ui/home.rs:476 src/ui/search.rs:638
 #, rust-format
 msgid "By {owner}"
-msgstr "{owner} tarafından"
+msgstr "Hazırlayan: {owner}"
 
 #: src/ui/home.rs:705
 msgid "Your podcasts"
-msgstr "Podcast'lerin"
+msgstr "Podcast’leriniz"
 
 #. Translators: {show} is the podcast's name.
 #: src/ui/home.rs:713
@@ -3354,15 +3355,15 @@ msgstr "Yeni • {show}"
 
 #: src/ui/home.rs:778 src/ui/home.rs:789 src/ui/home.rs:805
 msgid "Your top artists"
-msgstr "En çok dinlediğin sanatçılar"
+msgstr "En çok dinlediğiniz sanatçılar"
 
 #: src/ui/home.rs:932
 msgid "Show more top songs"
-msgstr "Daha fazla popüler şarkı göster"
+msgstr "En çok dinlediğiniz diğer şarkıları göster"
 
 #: src/ui/home.rs:1010
 msgid "Recommended for you"
-msgstr "Senin için önerilenler"
+msgstr "Sizin için önerilenler"
 
 #: src/ui/keys.rs:301
 msgctxt "key"
@@ -3411,7 +3412,7 @@ msgstr "Şarkı sözlerini göster"
 
 #: src/ui/keys.rs:329
 msgid "Full screen lyrics: MilkDrop behind the words"
-msgstr "Tam ekran sözler: Kelimelerin arkasında MilkDrop"
+msgstr "Tam ekran sözler: Sözlerin arkasında MilkDrop"
 
 #: src/ui/keys.rs:334
 msgid "Full screen lyrics: next or previous preset"
@@ -3431,7 +3432,7 @@ msgstr "Şarkı listesi: seçili şarkıları sıraya ekle"
 
 #: src/ui/keys.rs:347
 msgid "Song list: play the selected songs next"
-msgstr "Şarkı listesi: seçili şarkıları sıradaki olarak çal"
+msgstr "Şarkı listesi: seçili şarkıları sonra çal"
 
 #: src/ui/keys.rs:352
 msgid "Song list: select all"
@@ -3439,11 +3440,11 @@ msgstr "Şarkı listesi: tümünü seç"
 
 #: src/ui/keys.rs:356
 msgid "Song list: copy the selected songs' links"
-msgstr "Şarkı listesi: seçilen şarkıların bağlantılarını kopyala"
+msgstr "Şarkı listesi: seçili şarkıların bağlantılarını kopyala"
 
 #: src/ui/keys.rs:360
 msgid "Playlist: cut the selected songs"
-msgstr "Çalma listesi: seçilen şarkıları kes"
+msgstr "Çalma listesi: seçili şarkıları kes"
 
 #: src/ui/keys.rs:364
 msgid "Playlist: add the pasted song links"
@@ -3557,7 +3558,7 @@ msgstr "Henüz podcast yok"
 
 #: src/ui/library.rs:29
 msgid "Followed podcasts appear here."
-msgstr "Takip edilen podcast'ler burada görünür."
+msgstr "Takip edilen podcast’ler burada görünür."
 
 #: src/ui/library.rs:33
 msgid "No saved episodes"
@@ -3569,16 +3570,16 @@ msgstr "Kaydedilen bölümler burada görünür."
 
 #: src/ui/new_releases.rs:34
 msgid "The latest releases from artists you follow, newest first."
-msgstr "Takip ettiğin sanatçıların en yeni çıkışları, en yeniler önce."
+msgstr "Takip ettiğiniz sanatçıların son çıkardıkları, yeniden eskiye."
 
 #: src/ui/new_releases.rs:59
 msgid "No new releases"
-msgstr "Yeni çıkan yok"
+msgstr "Yeni çıkan bir şey yok"
 
 #: src/ui/new_releases.rs:62
 msgid "New albums and singles from artists you follow will appear here."
 msgstr ""
-"Takip ettiğin sanatçıların yeni albümleri ve single'ları burada görünecek."
+"Takip ettiğiniz sanatçıların yeni albümleri ve teklileri burada görünecek."
 
 #: src/ui/login.rs:156
 #, rust-format
@@ -3590,15 +3591,15 @@ msgid ""
 "That doesn't look like a Client ID. It is 32 letters and digits, shown on "
 "Spotify's page for your registration."
 msgstr ""
-"Bu bir Client ID'ye benzemiyor. Client ID 32 harf ve rakamdan oluşur ve "
-"Spotify'daki kayıt sayfanızda gösterilir."
+"Bu bir Client ID’ye benzemiyor. Client ID 32 harf ve rakamdan oluşur ve "
+"Spotify’daki kayıt sayfanızda gösterilir."
 
 #: src/ui/login.rs:174
 msgid ""
 "Spotify doesn't know this Client ID. Copy it again from Spotify's developer "
 "dashboard."
 msgstr ""
-"Spotify bu Client ID'yi tanımıyor. Spotify geliştirici panelinden yeniden "
+"Spotify bu Client ID’yi tanımıyor. Spotify geliştirici panelinden yeniden "
 "kopyalayın."
 
 #: src/ui/login.rs:178
@@ -3606,20 +3607,20 @@ msgid ""
 "Spotify didn't let this account use this Client ID. Sign in with the Spotify "
 "account that registered it, which needs Premium."
 msgstr ""
-"Spotify bu hesabın bu Client ID'yi kullanmasına izin vermedi. Onu kaydeden "
-"Spotify hesabıyla giriş yapın. Bu hesabın Premium olması gerekir."
+"Spotify bu hesabın bu Client ID’yi kullanmasına izin vermedi. Client ID’yi "
+"oluşturan Spotify hesabıyla giriş yapın. Bu hesabın Premium olması gerekir."
 
 #: src/ui/login.rs:182
 msgid ""
 "Spotify no longer accepts the shared sign-in Spotifast used before. Register "
 "Spotifast to keep listening."
 msgstr ""
-"Spotify, Spotifast'ın önceden kullandığı paylaşılan girişi artık kabul "
-"etmiyor. Dinlemeye devam etmek için Spotifast'ı kaydedin."
+"Spotify, Spotifast’in önceden kullandığı ortak girişi artık kabul etmiyor. "
+"Dinlemeye devam etmek için Spotifast kaydını oluşturun."
 
 #: src/ui/login.rs:219
 msgid "A native Spotify client."
-msgstr "Yerel bir Spotify istemcisi."
+msgstr "Masaüstü için geliştirilmiş bir Spotify istemcisi."
 
 #: src/ui/login.rs:233
 msgid "Waiting for Spotify in your browser…"
@@ -3635,8 +3636,8 @@ msgid ""
 "If Spotify says “Invalid redirect URI”, add {uri} to your registration "
 "exactly, save, and sign in again."
 msgstr ""
-"Spotify “Invalid redirect URI” derse {uri} adresini kaydınıza tam olarak "
-"ekleyin, kaydedin ve yeniden giriş yapın."
+"Spotify “Invalid redirect URI” derse {uri} adresini kaydınıza aynen ekleyin, "
+"kaydedin ve yeniden giriş yapın."
 
 #: src/ui/login.rs:310
 msgid "Sign in with Spotify"
@@ -3652,7 +3653,7 @@ msgstr ""
 
 #: src/ui/login.rs:330
 msgid "How to register Spotifast"
-msgstr "Spotifast nasıl kaydedilir"
+msgstr "Spotifast kaydı nasıl oluşturulur"
 
 #: src/ui/login.rs:354
 msgid "Proxy Settings"
@@ -3671,7 +3672,7 @@ msgid ""
 "Spotify asks you to register Spotifast once, on an account with Premium. It "
 "takes about two minutes and gives you a Client ID."
 msgstr ""
-"Spotify, Spotifast'ı Premium'lu bir hesapta bir kez kaydetmenizi ister. "
+"Spotify, Premium’lu bir hesapta bir kez Spotifast kaydı oluşturmanızı ister. "
 "Yaklaşık iki dakika sürer ve size bir Client ID verir."
 
 #: src/ui/login.rs:474
@@ -3682,11 +3683,12 @@ msgstr "Spotify geliştirici panelini açın."
 msgid ""
 "Click Create app, Spotify's name for this registration. Any name will do."
 msgstr ""
-"Create app'e tıklayın, Spotify bu kayda böyle diyor. Herhangi bir ad olur."
+"“Create app” düğmesine tıklayın (Spotify bu kaydı böyle adlandırıyor). "
+"İstediğiniz adı verebilirsiniz."
 
 #: src/ui/login.rs:503
 msgid "Under Redirect URIs, add exactly:"
-msgstr "“Redirect URIs” altına tam olarak şunu ekleyin:"
+msgstr "“Redirect URIs” altına aynen şunu ekleyin:"
 
 #: src/ui/login.rs:512
 msgid "Tick Web API, accept the terms, and save."
@@ -3694,19 +3696,19 @@ msgstr "“Web API” kutusunu işaretleyin, koşulları kabul edin ve kaydedin.
 
 #: src/ui/login.rs:519
 msgid "Paste the Client ID into the field and sign in."
-msgstr "Client ID'yi alana yapıştırın ve giriş yapın."
+msgstr "Client ID’yi alana yapıştırın ve giriş yapın."
 
 #: src/ui/mod.rs:460
 msgid "Spotify is being slow on the shared sign-in."
-msgstr "Spotify paylaşılan girişte yavaş."
+msgstr "Spotify, ortak girişte yavaş yanıt veriyor."
 
 #: src/ui/mod.rs:463
 msgid ""
 "Spotifast no longer offers the shared sign-in, and Spotify can stop "
 "accepting it at any time. Register Spotifast and you won't have to wait."
 msgstr ""
-"Spotifast artık paylaşılan girişi sunmuyor ve Spotify onu her an kabul "
-"etmeyi bırakabilir. Spotifast'ı kaydederseniz beklemeniz gerekmez."
+"Spotifast artık ortak girişi sunmuyor ve Spotify onu her an kabul etmeyi "
+"bırakabilir. Spotifast kaydını oluşturursanız beklemeniz gerekmez."
 
 #. Translators: a button that opens a page explaining why
 #. the banner it sits in appeared.
@@ -3747,11 +3749,11 @@ msgstr "Önceki boyuta getir"
 #: src/ui/palette.rs:154
 #, rust-format
 msgid "Search Spotify for “{query}”"
-msgstr "Spotify'da “{query}” ara"
+msgstr "Spotify’da “{query}” ara"
 
 #: src/ui/palette.rs:168
 msgid "Go to"
-msgstr "Git"
+msgstr "Şuraya git"
 
 #: src/ui/palette.rs:169
 msgid "Your playlists"
@@ -3818,23 +3820,23 @@ msgstr "saniye"
 #: src/ui/radio.rs:108
 msgid "Radio comes from playback on this computer. Turn it on in Settings."
 msgstr ""
-"Radyo bu bilgisayarda çalma özelliğinden gelir. Ayarlar'dan etkinleştirin."
+"Radyo, bu bilgisayarda çalma açıkken çalışır. Ayarlar’dan açabilirsiniz."
 
 #: src/ui/radio.rs:209
 msgid "Based on this playlist"
-msgstr "Bu çalma listesine dayalı"
+msgstr "Bu çalma listesinden esinlenildi"
 
 #: src/ui/radio.rs:210
 msgid "Based on this album"
-msgstr "Bu albüme dayalı"
+msgstr "Bu albümden esinlenildi"
 
 #: src/ui/radio.rs:211
 msgid "Based on this artist"
-msgstr "Bu sanatçıya dayalı"
+msgstr "Bu sanatçıdan esinlenildi"
 
 #: src/ui/radio.rs:212
 msgid "Based on this song"
-msgstr "Bu şarkıya dayalı"
+msgstr "Bu şarkıdan esinlenildi"
 
 #. Translators: {first} is an artist name.
 #: src/ui/radio.rs:231
@@ -3858,7 +3860,7 @@ msgstr "{first}, {second} ve {third} ile"
 #: src/ui/radio.rs:247
 #, rust-format
 msgid "With {first}, {second}, {third} and more"
-msgstr "{first}, {second}, {third} ve daha fazlası ile"
+msgstr "{first}, {second}, {third} ve daha fazlasıyla"
 
 #. Translators: {query} is the text the user searched for.
 #: src/ui/search.rs:66
@@ -3876,12 +3878,12 @@ msgstr "Şarkı, sanatçı ve çalma listesi aramak için internete bağlanın."
 
 #: src/ui/search.rs:113 src/ui/winamp/playlist.rs:652
 msgid "Search Spotify"
-msgstr "Spotify'da ara"
+msgstr "Spotify’da ara"
 
 #: src/ui/search.rs:116
 msgid "Find songs, artists, albums, playlists, and podcasts."
 msgstr ""
-"Şarkıları, sanatçıları, albümleri, çalma listelerini ve podcast'leri bulun."
+"Şarkıları, sanatçıları, albümleri, çalma listelerini ve podcast’leri bulun."
 
 #: src/ui/search.rs:160
 msgid "Top result"
@@ -3916,7 +3918,7 @@ msgstr "Son bölümü çal"
 
 #: src/ui/show.rs:249
 msgid "Follow podcast"
-msgstr "Podcast'i takip et"
+msgstr "Podcast’i takip et"
 
 #: src/ui/show.rs:380
 msgid "Only for the podcast's subscribers"
@@ -3952,11 +3954,11 @@ msgstr "İleri"
 #: src/ui/topbar.rs:362
 #, rust-format
 msgid "Playing on {device}"
-msgstr "{device} üzerinde çalınıyor"
+msgstr "{device} cihazında çalıyor"
 
 #: src/ui/topbar.rs:364
 msgid "Playing on another device"
-msgstr "Başka bir cihazda çalınıyor"
+msgstr "Başka bir cihazda çalıyor"
 
 #: src/ui/topbar.rs:373
 msgid "Update ready"
@@ -3974,7 +3976,7 @@ msgstr "{version} sürümüne güncelle"
 
 #: src/ui/topbar.rs:474
 msgid "What do you want to play?"
-msgstr "Ne çalmak istersiniz?"
+msgstr "Ne dinlemek istersiniz?"
 
 #: src/ui/topbar.rs:649
 msgid ""
@@ -4011,11 +4013,11 @@ msgstr "Güncellemeler denetleniyor…"
 #: src/ui/topbar.rs:737
 #, rust-format
 msgid "Version {version} is available."
-msgstr "Sürüm {version} hazır."
+msgstr "{version} sürümü yayımlandı."
 
 #: src/ui/update.rs:21
 msgid "Update Spotifast"
-msgstr "Spotifast'i güncelle"
+msgstr "Spotifast’i güncelle"
 
 #: src/ui/update.rs:53
 msgid "Close update"
@@ -4035,7 +4037,9 @@ msgstr "Spotifast yeniden başlatıldığında bu bilgisayarda çalan müzik dur
 
 #: src/ui/update.rs:131
 msgid "If you don't restart now, it installs the next time Spotifast starts."
-msgstr "Şimdi yeniden başlatmazsanız Spotifast bir sonraki açılışta yüklenir."
+msgstr ""
+"Şimdi yeniden başlatmazsanız güncelleme, Spotifast’in bir sonraki açılışında "
+"yüklenir."
 
 #: src/ui/update.rs:139
 msgid "Restart to update"
@@ -4047,7 +4051,7 @@ msgstr "Yeniden başlatmaya hazırlanıyor…"
 
 #: src/ui/update.rs:200 src/ui/update.rs:204
 msgid "Download from GitHub"
-msgstr "GitHub'dan indir"
+msgstr "GitHub’dan indir"
 
 #: src/ui/update.rs:212
 msgid "Retry download"
@@ -4067,12 +4071,12 @@ msgstr "{manager} ile yüklendi. Şu komutla güncelleyin:"
 #: src/ui/update.rs:260
 #, rust-format
 msgid "Installed with {manager}. Update it the way you installed it."
-msgstr "{manager} ile yüklendi. Yüklediğiniz yolla güncelleyin."
+msgstr "{manager} ile yüklendi. Yüklerken kullandığınız yöntemle güncelleyin."
 
 #. Translators: the AUR is the Arch User Repository. A command to copy follows.
 #: src/ui/update.rs:273
 msgid "Installed from the AUR. Update it with this command:"
-msgstr "AUR'dan yüklendi. Şu komutla güncelleyin:"
+msgstr "AUR’dan yüklendi. Şu komutla güncelleyin:"
 
 #. Translators: COPR is Fedora's community package service. A command to copy follows.
 #: src/ui/update.rs:291
@@ -4080,7 +4084,7 @@ msgid ""
 "Installed from the Fedora COPR, which no longer gets new versions. Move to "
 "Spotifast's package repository with this command:"
 msgstr ""
-"Artık yeni sürüm almayan Fedora COPR'dan yüklendi. Şu komutla Spotifast'in "
+"Artık yeni sürüm almayan Fedora COPR’dan yüklendi. Şu komutla Spotifast’in "
 "paket deposuna geçin:"
 
 #. Translators: a command to copy follows.
@@ -4089,7 +4093,7 @@ msgid ""
 "Installed from a downloaded package. Add Spotifast's package repository, "
 "which updates it with the rest of your system, with this command:"
 msgstr ""
-"İndirilmiş bir paketten yüklendi. Şu komutla Spotifast'in paket deposunu "
+"İndirilmiş bir paketten yüklendi. Şu komutla Spotifast’in paket deposunu "
 "ekleyin; böylece sistemin geri kalanıyla birlikte güncellenir:"
 
 #. Translators: a command to copy follows.
@@ -4103,11 +4107,11 @@ msgstr ""
 
 #: src/ui/winamp/equalizer.rs:59
 msgid "Roll the equalizer up"
-msgstr "Ekolayzeri yukarı topla"
+msgstr "Ekolayzeri küçült"
 
 #: src/ui/winamp/equalizer.rs:223
 msgid "Roll the equalizer down"
-msgstr "Ekolayzeri aşağı aç"
+msgstr "Ekolayzeri genişlet"
 
 #: src/ui/winamp/mod.rs:584 src/ui/winamp/mod.rs:632 src/ui/winamp/mod.rs:802
 msgid "Back to the big window (Ctrl+M)"
@@ -4119,15 +4123,15 @@ msgstr "Büyük pencereye dön (Cmd+Shift+M)"
 
 #: src/ui/winamp/mod.rs:664
 msgid "Roll the window down"
-msgstr "Pencereyi aşağı aç"
+msgstr "Pencereyi genişlet"
 
 #: src/ui/winamp/mod.rs:834
 msgid "Roll the window up"
-msgstr "Pencereyi yukarı topla"
+msgstr "Pencereyi çubuğa küçült"
 
 #: src/ui/winamp/mod.rs:899
 msgid "Choose a skin"
-msgstr "Bir tema seç"
+msgstr "Bir kaplama seç"
 
 #: src/ui/winamp/mod.rs:905
 msgid "Big window"
@@ -4395,7 +4399,7 @@ msgstr "İyi akşamlar"
 #: src/window.rs:12
 msgid "On Wayland, use your desktop's Keep Above shortcut or window rule."
 msgstr ""
-"Wayland'de masaüstünüzün \"Üstte Tut\" kısayolunu veya pencere kuralını "
+"Wayland’de masaüstünüzün “Üstte Tut” kısayolunu veya pencere kuralını "
 "kullanın."
 
 #: src/window.rs:31
@@ -4412,8 +4416,8 @@ msgid ""
 "Microsoft's OpenCL, OpenGL & Vulkan Compatibility Pack. Open its Microsoft "
 "Store page to install or repair it?"
 msgstr ""
-"ARM üzerinde Windows'ta Spotifast'in çizim için kullandığı OpenGL, "
-"Microsoft'un OpenCL, OpenGL & Vulkan Compatibility Pack paketinden gelir. "
+"ARM tabanlı Windows’ta Spotifast’in çizim için kullandığı OpenGL, "
+"Microsoft’un OpenCL, OpenGL & Vulkan Compatibility Pack paketinden gelir. "
 "Yüklemek veya onarmak için Microsoft Store sayfası açılsın mı?"
 
 #. Translators: Keep {url} exactly as written. It becomes the address
